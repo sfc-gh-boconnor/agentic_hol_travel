@@ -30,7 +30,7 @@ media/config.json
 
 # No data in this repo: every table, text and asset is generated in the account at install.
 # tools/check_repo.py fails the build if any of these (or any file over 200 KB that isn't text) is added.
-data/
+/data/
 *.csv
 *.csv.gz
 *.parquet
