@@ -1,0 +1,46 @@
+[
+  {
+    "id": "tv-protect-room-revenue",
+    "title": "Protect room revenue from cancellations",
+    "business": "Hotels",
+    "question": "Where are our rooms worth most, and which bookings on the books are about to cancel?",
+    "outcome": "One definition of occupancy, ADR and RevPAR for every hotel, and a cancellation probability for every booking that singles out long-lead OTA flexible bookings.",
+    "roles": ["Revenue Manager", "Data Scientist"],
+    "steps": [
+      { "code": "TV-C0", "why": "See hotels, nights, bookings and guests together." },
+      { "code": "TV-RM1", "why": "Define occupancy, ADR and RevPAR once and find the peaks." },
+      { "code": "TV-DS1", "why": "Train a cancellation model and score the bookings still to arrive." }
+    ],
+    "demo": { "stop": "risky-mix" },
+    "addedOn": "2026-12-07"
+  },
+  {
+    "id": "tv-service-recovery",
+    "title": "Win back unhappy loyal guests the same day",
+    "business": "Loyalty and guest",
+    "question": "What are guests unhappy about, which hotel has a problem, and which loyal guests do we contact, legally, today?",
+    "outcome": "Every review scored for sentiment, topic and compensation with AI SQL, a recovery list of Gold and Platinum guests with drafted replies, and contact limited to guests who consented.",
+    "roles": ["Guest Experience", "Governance"],
+    "steps": [
+      { "code": "TV-C0", "why": "See reviews beside the stays and guests they belong to." },
+      { "code": "TV-GX1", "why": "Read every review and folio with AI SQL and draft recovery replies." },
+      { "code": "TV-GOV1", "why": "Mask guest personal data and respect marketing consent." }
+    ],
+    "demo": { "stop": "recovery-list" },
+    "addedOn": "2026-12-07"
+  },
+  {
+    "id": "tv-revenue-assistant",
+    "title": "Give every general manager a revenue assistant",
+    "business": "Every business",
+    "question": "Can a general manager ask how their hotel is trading without waiting for the revenue team?",
+    "outcome": "An agent that answers occupancy, ADR and RevPAR questions from the semantic view and reports on any hotel with a snapshot tool.",
+    "roles": ["Revenue Manager", "AI Builder"],
+    "steps": [
+      { "code": "TV-C0", "why": "Understand the hotels and their nightly numbers." },
+      { "code": "TV-RM1", "why": "Define the revenue numbers once in a semantic view." },
+      { "code": "TV-AI1", "why": "Build an agent on the semantic view with a hotel snapshot tool." }
+    ],
+    "addedOn": "2026-12-07"
+  }
+]

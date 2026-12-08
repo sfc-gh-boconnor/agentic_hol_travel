@@ -1,0 +1,45 @@
+# Every platform-wide name lives here and nowhere else by hand: databases, warehouses, roles,
+# integrations, compute pools, the repo, the app and the title. Account-level names are distinct
+# from the Banking HOL's (HOL_*, BANKING_*), so both can be installed in one account.
+# To rename the platform (e.g. to innovation_pak): copy this file, change the values, then
+#   python3 tools/rename_platform.py --to new_platform.yaml
+# The tool replaces each current value with the new one across the repo and rewrites this file.
+# Keys are fixed; values are what the repo uses today. Longest values are replaced first.
+title: Agentic HOL Platform
+names:
+  setup_db: AIHOL_SETUP              # Git repo + Workspace objects
+  git_integration: AIHOL_GITHUB      # API integration for the Git repo
+  setup_wh: AIHOL_SETUP_WH           # builds the app alongside the data load
+  platform_db: AIHOL                 # LAB, CONTENT, industry schemas
+  demo_db: AIHOL_DEMO                # executive demos
+  warehouse: AIHOL_WH                # attendee warehouse
+  dbt_project: AIHOL_DBT
+  workspace: agentic-hol-platform    # Snowsight Workspace name
+  repo: agentic_hol_platform         # GitHub repo name
+  app_slug: agentic-hol-lab-companion
+  media_slug: agentic-hol-media
+  guide_slug: agentic-hol-lab-guide
+  title_short: Agentic HOL           # prose name in docs and the app
+  admin_role: AIHOL_ADMIN            # owns the lab; facilitators
+  participant_role: AIHOL_PARTICIPANT
+  restricted_role: AIHOL_RESTRICTED  # sees masked data
+  lab_ops_role: AIHOL_LAB_OPS        # owns the attendee procedures (ACCOUNTADMIN holds it)
+  helper_role: AIHOL_HELPER
+  notebook_integration: AIHOL_NOTEBOOK_ACCESS
+  pg_secret_integration: AIHOL_PG_SECRET_ACCESS
+  pg_policy: AIHOL_PG_POLICY
+  pg_instance: AIHOL_PAYMENTS_PG
+  interactive_wh: AIHOL_INTERACTIVE_WH
+  app_pool: AIHOL_APP_POOL
+  notebook_pool: AIHOL_NOTEBOOK_POOL
+  training_pool: AIHOL_TRAINING_POOL
+  pypi_integration: AIHOL_PYPI_ACCESS
+  basemap_integration: AIHOL_BASEMAP_ACCESS
+  deploy_user: AIHOL_DEPLOY
+  admin_db: AIHOL_ADMIN_DB
+# Names the platform builds by adding to a prefix (a role per attendee, numbered notebook pools)
+prefixes:
+  attendee_role: AIHOL_U_            # AIHOL_U_<USER>
+  attendee_restricted_role: AIHOL_R_ # AIHOL_R_<USER>
+  notebook_role: AIHOL_NB_           # AIHOL_NB_<n>
+  notebook_pool_n: AIHOL_NOTEBOOK_POOL_  # AIHOL_NOTEBOOK_POOL_<n>, and the AIHOL_NOTEBOOK_POOL_SIZE setting

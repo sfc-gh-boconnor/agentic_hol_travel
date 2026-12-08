@@ -1,0 +1,61 @@
+-- TV-GX1 answer key
+-- 1. Read every review once with AI SQL
+CREATE OR REPLACE TABLE AIHOL.ANALYTICS.TV_REVIEW_INSIGHTS AS
+SELECT REVIEW_ID, BOOKING_ID, GUEST_ID, HOTEL_ID, CHANNEL, REVIEW_TEXT,
+       AI_SENTIMENT(REVIEW_TEXT):categories[0]:sentiment::VARCHAR AS SENTIMENT,
+       AI_CLASSIFY(REVIEW_TEXT, ['noisy room', 'slow check-in', 'room cleanliness', 'billing error',
+                                 'friendly staff', 'great location', 'comfortable room', 'breakfast']):labels[0]::VARCHAR AS TOPIC,
+       AI_FILTER(PROMPT('Does the guest ask for a refund, compensation or loyalty points? {0}', REVIEW_TEXT)) AS WANTS_COMPENSATION
+  FROM AIHOL.TRAVEL.TV_GUEST_REVIEWS;
+
+-- 2. Accuracy against the facts each review was written from
+SELECT ROUND(AVG(IFF(i.TOPIC = r.GENERATED_TOPIC, 1, 0)) * 100, 1) AS PCT_TOPIC_MATCH,
+       ROUND(AVG(IFF(i.WANTS_COMPENSATION = r.GENERATED_COMPENSATION, 1, 0)) * 100, 1) AS PCT_COMPENSATION_MATCH,
+       COUNT_IF(i.WANTS_COMPENSATION) AS COMPENSATION_FOUND, COUNT_IF(r.GENERATED_COMPENSATION) AS COMPENSATION_KEY
+  FROM AIHOL.ANALYTICS.TV_REVIEW_INSIGHTS i JOIN AIHOL.TRAVEL.TV_GUEST_REVIEWS r USING (REVIEW_ID);
+
+-- 3. What do unhappy guests write about, and where? (the Manchester refurbishment)
+SELECT TOPIC, COUNT(*) AS REVIEWS, COUNT_IF(SENTIMENT = 'negative') AS NEGATIVE,
+       AI_AGG(IFF(SENTIMENT = 'negative', REVIEW_TEXT, NULL), 'In one sentence, what went wrong for these guests?') AS WHAT_WENT_WRONG
+  FROM AIHOL.ANALYTICS.TV_REVIEW_INSIGHTS GROUP BY 1 ORDER BY NEGATIVE DESC;
+
+SELECT h.HOTEL_NAME, COUNT(*) AS SURVEYS, COUNT_IF(s.TOPIC = 'noisy room') AS NOISE_COMPLAINTS,
+       ROUND(AVG(IFF(s.TOPIC = 'noisy room', 1, 0)) * 100, 1) AS NOISE_PCT, ROUND(AVG(s.OVERALL_SCORE), 2) AS AVG_SCORE
+  FROM AIHOL.TRAVEL.TV_GUEST_SURVEYS s JOIN AIHOL.TRAVEL.TV_HOTELS h USING (HOTEL_ID)
+ WHERE s.SUBMITTED_ON >= '2026-09-01'
+ GROUP BY 1 ORDER BY NOISE_PCT DESC LIMIT 5;
+
+-- 4. Service recovery: loyal guests who are unhappy and want something back, with a drafted reply
+CREATE OR REPLACE TABLE AIHOL.ANALYTICS.TV_SERVICE_RECOVERY AS
+SELECT i.REVIEW_ID, i.GUEST_ID, g.LOYALTY_TIER, i.HOTEL_ID, i.TOPIC, i.SENTIMENT,
+       AI_COMPLETE('claude-sonnet-4-5',
+           'You are guest relations at Halcyon Hotels Group. Write a short, warm reply (under 90 words) to this '
+           || g.LOYALTY_TIER || ' tier guest that apologises for the ' || i.TOPIC
+           || ' and offers 5,000 loyalty points. Use UK English and no placeholders. Review: ' || i.REVIEW_TEXT) AS DRAFT_REPLY
+  FROM AIHOL.ANALYTICS.TV_REVIEW_INSIGHTS i
+  JOIN AIHOL.TRAVEL.TV_GUESTS g USING (GUEST_ID)
+ WHERE i.SENTIMENT = 'negative' AND i.WANTS_COMPENSATION AND g.LOYALTY_TIER IN ('Gold', 'Platinum');
+
+SELECT COUNT(*) AS GUESTS_TO_RECOVER, LISTAGG(DISTINCT LOYALTY_TIER, ', ') AS TIERS FROM AIHOL.ANALYTICS.TV_SERVICE_RECOVERY;
+
+-- 5. Read the guest folios and check them against the hotel ledger
+CREATE OR REPLACE TABLE AIHOL.ANALYTICS.TV_FOLIO_FIELDS AS
+SELECT RELATIVE_PATH AS FILE_NAME,
+       AI_EXTRACT(TO_FILE('@AIHOL.TRAVEL.TV_FOLIO_PDFS', RELATIVE_PATH),
+                  {'booking': 'booking number', 'total': 'total charged in pounds, number only'}) AS FIELDS
+  FROM DIRECTORY(@AIHOL.TRAVEL.TV_FOLIO_PDFS);
+
+WITH ledger AS (
+    SELECT b.BOOKING_ID, b.ROOM_REVENUE_GBP + COALESCE(SUM(a.AMOUNT_GBP), 0) AS LEDGER_TOTAL_GBP
+      FROM AIHOL.TRAVEL.TV_BOOKINGS b LEFT JOIN AIHOL.TRAVEL.TV_ANCILLARY_SPEND a USING (BOOKING_ID)
+     WHERE b.BOOKING_ID IN (SELECT BOOKING_ID FROM AIHOL.TRAVEL.TV_FOLIO_KEY)
+     GROUP BY b.BOOKING_ID, b.ROOM_REVENUE_GBP
+)
+SELECT COUNT(*) AS FOLIOS,
+       COUNT_IF(ABS(TRY_TO_NUMBER(f.FIELDS:response:total::VARCHAR, 10, 2) - l.LEDGER_TOTAL_GBP) < 0.01) AS MATCH_LEDGER,
+       COUNT_IF(ABS(TRY_TO_NUMBER(f.FIELDS:response:total::VARCHAR, 10, 2) - l.LEDGER_TOTAL_GBP) >= 0.01) AS OVERCHARGED,
+       COUNT_IF(ABS(TRY_TO_NUMBER(f.FIELDS:response:total::VARCHAR, 10, 2) - l.LEDGER_TOTAL_GBP) >= 0.01 AND s.TOPIC = 'billing error') AS OVERCHARGED_AND_COMPLAINED
+  FROM AIHOL.ANALYTICS.TV_FOLIO_FIELDS f
+  JOIN AIHOL.TRAVEL.TV_FOLIO_KEY k USING (FILE_NAME)
+  JOIN ledger l USING (BOOKING_ID)
+  LEFT JOIN AIHOL.TRAVEL.TV_GUEST_SURVEYS s ON s.BOOKING_ID = k.BOOKING_ID;

@@ -1,0 +1,1513 @@
+{
+ "industries": [
+  {
+   "id": "tv",
+   "title": "Travel and Hospitality",
+   "summary": "Hotels and loyalty: occupancy, room rates and RevPAR, booking cancellations, guest reviews and service recovery, and governed guest data.",
+   "business": [
+    "Hotels",
+    "Loyalty and guest",
+    "Every business"
+   ],
+   "accent": "#0E7C86",
+   "codePrefix": "TV-",
+   "tracks": {
+    "rm": "Revenue Manager",
+    "ds": "Data Scientist",
+    "gx": "Guest Experience",
+    "ai": "AI Builder",
+    "gov": "Governance"
+   },
+   "install": {
+    "steps": [
+     {
+      "name": "Travel: hotels, guests, bookings, nights, spend, surveys",
+      "script": "generate/01_tables.sql"
+     },
+     {
+      "name": "Travel: guest reviews written by AI",
+      "script": "generate/02_ai_text.sql"
+     },
+     {
+      "name": "Travel: guest folio PDFs",
+      "script": "generate/03_assets.sql"
+     },
+     {
+      "name": "Travel: attendee access",
+      "script": "generate/04_serve.sql"
+     }
+    ],
+    "demo": "generate/05_demo.sql",
+    "minutes": 1.3,
+    "aiCalls": 400,
+    "credits": null,
+    "measuredOn": "demo810, 2026-12-07, AIHOL_WH Small: tables 25 s, AI reviews 30 s, folio PDFs 17 s, grants 3 s (78 s in all)"
+   },
+   "architecture": {
+    "lanes": [
+     {
+      "lane": "Sources",
+      "icon": "Download",
+      "summary": "Generated at install, never shipped as files",
+      "items": [
+       {
+        "name": "Hotels and nights",
+        "detail": "24 hotels, 4,392 hotel nights of occupancy and revenue",
+        "modules": [
+         "TV-C0",
+         "TV-RM1"
+        ]
+       },
+       {
+        "name": "Bookings and guests",
+        "detail": "167,708 bookings, 30,000 synthetic loyalty guests, spend",
+        "modules": [
+         "TV-C0",
+         "TV-DS1"
+        ]
+       },
+       {
+        "name": "Reviews and folios",
+        "detail": "AI-written reviews, surveys, folio PDFs",
+        "modules": [
+         "TV-GX1"
+        ]
+       }
+      ]
+     },
+     {
+      "lane": "Understand",
+      "icon": "Sparkles",
+      "summary": "Signals in bookings and guest voice",
+      "items": [
+       {
+        "name": "Cancellation scores",
+        "detail": "a model scores every booking's chance of cancelling",
+        "modules": [
+         "TV-DS1"
+        ]
+       },
+       {
+        "name": "Review insights",
+        "detail": "sentiment, topic and compensation requests per review",
+        "modules": [
+         "TV-GX1"
+        ]
+       }
+      ]
+     },
+     {
+      "lane": "Serve",
+      "icon": "BarChart3",
+      "summary": "One definition, one list",
+      "items": [
+       {
+        "name": "Revenue semantic view",
+        "detail": "occupancy, ADR, RevPAR and cancellations",
+        "modules": [
+         "TV-RM1"
+        ]
+       },
+       {
+        "name": "Service recovery list",
+        "detail": "unhappy loyal guests with a drafted reply",
+        "modules": [
+         "TV-GX1"
+        ]
+       }
+      ]
+     },
+     {
+      "lane": "Act",
+      "icon": "Bot",
+      "summary": "Answers for revenue and hotel teams",
+      "items": [
+       {
+        "name": "Revenue assistant agent",
+        "detail": "revenue questions and hotel snapshots in plain English",
+        "modules": [
+         "TV-AI1"
+        ]
+       }
+      ]
+     }
+    ],
+    "governance": {
+     "name": "Guest data protected by role",
+     "icon": "ShieldCheck",
+     "detail": "contact details and birthdays masked, consent respected for marketing",
+     "modules": [
+      "TV-GOV1"
+     ]
+    },
+    "intro": "Halcyon Hotels Group's hotels, bookings, guests and reviews are generated in the account at install, then every persona works from one governed copy: revenue managers, data scientists, guest experience, AI builders and governance.",
+    "points": [
+     {
+      "title": "Rooms, bookings and guests in one place",
+      "body": "Nightly occupancy joins to bookings and to the loyalty member who made them, so a cancellation is linked to the channel, the rate and the guest."
+     },
+     {
+      "title": "One definition of RevPAR",
+      "body": "The semantic view defines occupancy, ADR and RevPAR once for Analyst, agents and dashboards, so every hotel reports the same numbers."
+     },
+     {
+      "title": "See the cancellation before it happens",
+      "body": "A model trained in SQL on earlier arrivals picks out the long-lead OTA flexible bookings that cancel half the time."
+     },
+     {
+      "title": "Reviews and folios are just more data",
+      "body": "Reviews, complaint emails and folio PDFs sit beside the tables and are read with AI SQL, so service recovery starts the same day."
+     },
+     {
+      "title": "Guest data is protected where it lives",
+      "body": "Contact details and birthdays are masked by role, and marketing only sees guests who consented."
+     }
+    ]
+   },
+   "platform": {
+    "overview": {
+     "title": "Snowflake AI Data Cloud",
+     "note": "One governed platform: data, compute and AI together",
+     "intro": "The same platform sits under every industry. Data lands once in open storage, elastic compute and AI work on that one copy, and Horizon governance follows the data into every answer.",
+     "layers": [
+      {
+       "id": "experience",
+       "title": "Experience",
+       "note": "Where people and agents use it",
+       "items": [
+        {
+         "name": "Agents",
+         "detail": "answer questions and take actions with governed tools"
+        },
+        {
+         "name": "Snowflake CoWork",
+         "detail": "chat, dashboards and automations for business users"
+        },
+        {
+         "name": "Apps",
+         "detail": "Streamlit and App Runtime, next to the data"
+        },
+        {
+         "name": "Snowsight and Cortex Code",
+         "detail": "SQL, notebooks and an AI coding assistant"
+        }
+       ]
+      },
+      {
+       "id": "intelligence",
+       "title": "Intelligence",
+       "note": "Business meaning and AI on the same data",
+       "items": [
+        {
+         "name": "Semantic views",
+         "detail": "one set of business definitions for people and AI"
+        },
+        {
+         "name": "Cortex AI SQL",
+         "detail": "read text, images and PDFs in plain SQL"
+        },
+        {
+         "name": "Cortex Search",
+         "detail": "find the right document or note"
+        },
+        {
+         "name": "ML and Model Registry",
+         "detail": "train, register and monitor models"
+        }
+       ]
+      },
+      {
+       "id": "compute",
+       "title": "Compute",
+       "note": "Elastic engines, one copy of the data",
+       "items": [
+        {
+         "name": "Virtual warehouses",
+         "detail": "SQL that scales up and down on demand"
+        },
+        {
+         "name": "Container compute",
+         "detail": "notebooks, ML jobs and app services"
+        },
+        {
+         "name": "Spark on Snowflake",
+         "detail": "PySpark code without a separate cluster"
+        },
+        {
+         "name": "Pipelines",
+         "detail": "dbt, dynamic tables and tasks"
+        }
+       ]
+      },
+      {
+       "id": "storage",
+       "title": "Storage",
+       "note": "Open table format, no lock-in",
+       "items": [
+        {
+         "name": "Open Iceberg tables",
+         "detail": "readable by other engines"
+        },
+        {
+         "name": "Data products",
+         "detail": "curated, documented and owned"
+        },
+        {
+         "name": "Unstructured files",
+         "detail": "documents, images and audio in stages"
+        },
+        {
+         "name": "Snowflake Postgres",
+         "detail": "operational data kept current as Iceberg"
+        }
+       ]
+      }
+     ],
+     "horizon": {
+      "title": "Snowflake Horizon Catalog",
+      "note": "Governance applied once, enforced in every layer above, including AI answers",
+      "items": [
+       {
+        "name": "Access",
+        "detail": "roles decide who sees what"
+       },
+       {
+        "name": "Protect",
+        "detail": "masking, row access and tags on sensitive data"
+       },
+       {
+        "name": "Trust",
+        "detail": "lineage, access history and AI traces"
+       },
+       {
+        "name": "Share",
+        "detail": "governed sharing without copying"
+       }
+      ]
+     }
+    },
+    "users": [
+     {
+      "name": "Revenue managers",
+      "detail": "occupancy, ADR and RevPAR"
+     },
+     {
+      "name": "Guest experience",
+      "detail": "reviews and service recovery"
+     },
+     {
+      "name": "Data scientists",
+      "detail": "bookings about to cancel"
+     },
+     {
+      "name": "Governance",
+      "detail": "guest data and consent"
+     }
+    ],
+    "sources": [
+     {
+      "name": "Hotels and nights",
+      "detail": "rooms, nightly occupancy, rates",
+      "modules": [
+       "TV-C0",
+       "TV-RM1"
+      ]
+     },
+     {
+      "name": "Bookings and guests",
+      "detail": "channels, rate plans, loyalty",
+      "modules": [
+       "TV-C0",
+       "TV-DS1"
+      ]
+     },
+     {
+      "name": "Reviews and folios",
+      "detail": "reviews, complaint emails, spend",
+      "modules": [
+       "TV-GX1"
+      ]
+     }
+    ],
+    "layers": {
+     "experience": [
+      {
+       "name": "Revenue assistant agent",
+       "detail": "answers about each hotel's performance",
+       "modules": [
+        "TV-AI1"
+       ]
+      },
+      {
+       "name": "Snowsight and Cortex Code",
+       "detail": "SQL and notebooks",
+       "modules": [
+        "TV-C0",
+        "TV-DS1"
+       ]
+      }
+     ],
+     "intelligence": [
+      {
+       "name": "Revenue semantic view",
+       "detail": "one definition of occupancy, ADR and RevPAR",
+       "modules": [
+        "TV-RM1"
+       ]
+      },
+      {
+       "name": "Cortex AI SQL",
+       "detail": "sentiment, topic and compensation requests",
+       "modules": [
+        "TV-GX1"
+       ]
+      },
+      {
+       "name": "Cancellation model",
+       "detail": "bookings likely to cancel",
+       "modules": [
+        "TV-DS1"
+       ]
+      }
+     ],
+     "compute": [
+      {
+       "name": "Virtual warehouses",
+       "detail": "AIHOL_WH for SQL and AI functions",
+       "modules": [
+        "TV-GX1"
+       ]
+      },
+      {
+       "name": "Notebook compute",
+       "detail": "Python feature engineering and training",
+       "modules": [
+        "TV-DS1"
+       ]
+      }
+     ],
+     "storage": [
+      {
+       "name": "Hotel tables",
+       "detail": "hotels, guests, bookings, nights, spend",
+       "modules": [
+        "TV-C0"
+       ]
+      },
+      {
+       "name": "Reviews and emails",
+       "detail": "guest text in the account",
+       "modules": [
+        "TV-GX1"
+       ]
+      },
+      {
+       "name": "Analytics outputs",
+       "detail": "review insights and service recovery list",
+       "modules": [
+        "TV-GX1"
+       ]
+      }
+     ]
+    },
+    "governance": [
+     {
+      "name": "Mask guest contacts",
+      "detail": "email, phone and address by role",
+      "modules": [
+       "TV-GOV1"
+      ]
+     },
+     {
+      "name": "Respect consent",
+      "detail": "offers only for guests who opted in",
+      "modules": [
+       "TV-GOV1"
+      ]
+     }
+    ],
+    "ecosystem": [
+     {
+      "name": "BI and AI tools",
+      "detail": "connect with the same roles and policies"
+     },
+     {
+      "name": "Other engines",
+      "detail": "Spark, Trino and others read the same tables"
+     },
+     {
+      "name": "Partners and travel sellers",
+      "detail": "governed sharing without copying"
+     }
+    ]
+   },
+   "pathways": {
+    "Revenue Manager": {
+     "blurb": "Give every hotel one definition of occupancy, ADR and RevPAR, and see where and when rooms are worth most.",
+     "modules": [
+      "TV-C0",
+      "TV-RM1"
+     ]
+    },
+    "Data Scientist": {
+     "blurb": "Find the bookings about to cancel, and show the long-lead OTA flexible mix that gives them away.",
+     "modules": [
+      "TV-C0",
+      "TV-DS1"
+     ]
+    },
+    "Guest Experience": {
+     "blurb": "Read every review for sentiment, topic and compensation, find the hotel with a problem and win back loyal guests.",
+     "modules": [
+      "TV-C0",
+      "TV-GX1"
+     ]
+    },
+    "AI Builder": {
+     "blurb": "Build a revenue assistant that answers trading questions and reports on any hotel, on the same governed data.",
+     "modules": [
+      "TV-C0",
+      "TV-RM1",
+      "TV-AI1"
+     ]
+    },
+    "Governance": {
+     "blurb": "Let analysts work with guest data without seeing personal details, and prove marketing only reaches guests who consented.",
+     "modules": [
+      "TV-C0",
+      "TV-GOV1"
+     ]
+    }
+   },
+   "useCases": [
+    "tv-protect-room-revenue",
+    "tv-service-recovery",
+    "tv-revenue-assistant"
+   ],
+   "ui": {
+    "appTitle": "Travel and Hospitality Lab Companion",
+    "eyebrow": "Hands-on lab · Travel and Hospitality",
+    "welcome": {
+     "headline": "What if every hotel and guest could answer back?",
+     "intro": [
+      "In the next few hours you'll build what usually takes a team weeks: a trusted view of occupancy and RevPAR, a model for bookings likely to cancel and guest reviews turned into service recovery.",
+      "Everything runs in your own Snowflake account on synthetic hotel and guest data, generated at install, so experiment freely."
+     ],
+     "demoLabel": ""
+    },
+    "benefits": [
+     {
+      "icon": "Workflow",
+      "title": "Price with confidence",
+      "text": "One definition of occupancy, rate and RevPAR that revenue managers can question in plain English."
+     },
+     {
+      "icon": "Sparkles",
+      "title": "Let AI read the reviews",
+      "text": "Every review becomes sentiment, topic and compensation with AI SQL."
+     },
+     {
+      "icon": "Bot",
+      "title": "Put agents to work",
+      "text": "Build a revenue assistant that answers trading questions and reports on any hotel."
+     },
+     {
+      "icon": "ShieldCheck",
+      "title": "Stay in control",
+      "text": "Personal details are masked by role, and marketing reaches only guests who consented."
+     }
+    ],
+    "productCards": {
+     "intro": "Every pattern carries over to the others, and to your own.",
+     "cards": [
+      {
+       "name": "Revenue Manager",
+       "modules": "TV-RM1",
+       "label": "What you'll do:",
+       "text": "Give every hotel one definition of occupancy, ADR and RevPAR, and see where and when rooms are worth most."
+      },
+      {
+       "name": "Data Scientist",
+       "modules": "TV-DS1",
+       "label": "What you'll do:",
+       "text": "Find the bookings about to cancel, and show the long-lead OTA flexible mix that gives them away."
+      },
+      {
+       "name": "Guest Experience",
+       "modules": "TV-GX1",
+       "label": "What you'll do:",
+       "text": "Read every review for sentiment, topic and compensation, find the hotel with a problem and win back loyal guests."
+      },
+      {
+       "name": "AI Builder",
+       "modules": "TV-RM1, TV-AI1",
+       "label": "What you'll do:",
+       "text": "Build a revenue assistant that answers trading questions and reports on any hotel, on the same governed data."
+      },
+      {
+       "name": "Governance",
+       "modules": "TV-GOV1",
+       "label": "What you'll do:",
+       "text": "Let analysts work with guest data without seeing personal details, and prove marketing only reaches guests who consented."
+      }
+     ]
+    },
+    "howItWorks": [
+     "Start with TV-C0 to tour the data.",
+     "Pick the pathway that matches your role. Each module stands alone.",
+     "Paste the prompts, then press Check my work to confirm it worked."
+    ],
+    "noteLabel": "In your hotels",
+    "pathwayIntro": "Start with TV-C0, then follow your pathway.",
+    "features": {
+     "dataMap": true,
+     "architecture": true,
+     "executiveDemo": true,
+     "regulations": false
+    },
+    "dataMap": {
+     "products": [
+      {
+       "id": "travel",
+       "name": "Travel",
+       "business": "Every business",
+       "schema": "AIHOL.TRAVEL",
+       "summary": "8 tables generated in your account at install. All synthetic.",
+       "tables": [
+        {
+         "name": "TV_HOTELS",
+         "grain": "one row per hotel",
+         "rows": 24
+        },
+        {
+         "name": "TV_GUESTS",
+         "grain": "one row per guest",
+         "rows": 30000
+        },
+        {
+         "name": "TV_BOOKINGS",
+         "grain": "one row per booking, arrivals June to November 2026",
+         "rows": 167708
+        },
+        {
+         "name": "TV_HOTEL_NIGHTS",
+         "grain": "one row per hotel per night",
+         "rows": 4392
+        },
+        {
+         "name": "TV_ANCILLARY_SPEND",
+         "grain": "one row per charge on a stay",
+         "rows": 188175
+        },
+        {
+         "name": "TV_GUEST_SURVEYS",
+         "grain": "one row per post-stay survey",
+         "rows": 34536
+        },
+        {
+         "name": "TV_GUEST_REVIEWS",
+         "grain": "one row per review or complaint email (AI written)",
+         "rows": 400
+        },
+        {
+         "name": "TV_FOLIO_PDFS",
+         "grain": "one PDF per sampled guest folio",
+         "rows": 100
+        }
+       ],
+       "modules": [
+        "TV-C0"
+       ],
+       "alsoWorksFor": ""
+      }
+     ],
+     "joinKeys": []
+    }
+   },
+   "demo": {
+    "title": "Halcyon Hotels Group on one governed data platform",
+    "description": "A click-through tour of what the lab builds, ready made: one definition of occupancy and RevPAR, the bookings about to cancel, and the guests who need a reply today.",
+    "leader": {
+     "headline": "See the finished hotel trading results in 10 minutes, no hands-on needed",
+     "text": "A click-through tour of occupancy, rate and RevPAR, the bookings most likely to cancel and the loyal guests who need a reply today. It runs on its own copy of the results, so you can't break anything, and every stop links to the lab module that builds it."
+    },
+    "stops": [
+     {
+      "id": "headline",
+      "title": "The group's trading position at a glance",
+      "story": [
+       "Every hotel team calculates occupancy and RevPAR differently.",
+       "Now one definition sits under every report, every agent question and every dashboard.",
+       "The revenue team stops debating numbers and starts acting on them."
+      ],
+      "sql": "SELECT TOTAL_ROOM_REVENUE_GBP, TOTAL_STAYS, GROUP_OCCUPANCY_PCT, GROUP_REVPAR_GBP FROM AIHOL_DEMO.TV.DEMO_HEADLINE",
+      "view": {
+       "type": "kpi",
+       "metrics": [
+        {
+         "column": "TOTAL_ROOM_REVENUE_GBP",
+         "label": "Room revenue, Jun–Nov 2026",
+         "format": "gbp"
+        },
+        {
+         "column": "TOTAL_STAYS",
+         "label": "Completed stays",
+         "format": "number"
+        },
+        {
+         "column": "GROUP_OCCUPANCY_PCT",
+         "label": "Group occupancy",
+         "format": "percent"
+        },
+        {
+         "column": "GROUP_REVPAR_GBP",
+         "label": "Group RevPAR",
+         "format": "gbp"
+        }
+       ]
+      },
+      "took": [
+       "TV-C0",
+       "TV-RM1"
+      ],
+      "outcome": "The Monday trading meeting starts from one number, not four different spreadsheets."
+     },
+     {
+      "id": "revpar-by-city",
+      "title": "Where rooms are worth most",
+      "story": [
+       "Regional directors wait days for a city-level breakdown of RevPAR.",
+       "Now anyone can ask in plain English and get the answer from the governed definition."
+      ],
+      "sql": "SELECT CITY, REVPAR_GBP FROM AIHOL_DEMO.TV.DEMO_REVPAR_BY_CITY ORDER BY REVPAR_GBP DESC",
+      "view": {
+       "type": "bar",
+       "x": "CITY",
+       "y": "REVPAR_GBP",
+       "label": "RevPAR, Jun–Nov 2026, by city",
+       "format": "gbp"
+      },
+      "took": [
+       "TV-RM1"
+      ],
+      "outcome": "Pricing decisions are made city by city, with one authoritative number behind every conversation."
+     },
+     {
+      "id": "monthly-trading",
+      "title": "The shape of the season",
+      "story": [
+       "August peaks and November softens, but the numbers were hidden across separate reports.",
+       "One governed definition shows the whole season in one query."
+      ],
+      "sql": "SELECT MONTH, REVPAR_GBP FROM AIHOL_DEMO.TV.DEMO_MONTHLY_REVPAR ORDER BY MONTH",
+      "view": {
+       "type": "line",
+       "x": "MONTH",
+       "y": "REVPAR_GBP",
+       "label": "Monthly RevPAR, group-wide",
+       "format": "gbp"
+      },
+      "took": [
+       "TV-RM1"
+      ],
+      "outcome": "Revenue managers price the shoulder months with confidence, not guesswork."
+     },
+     {
+      "id": "channel-cancellations",
+      "title": "The channels that cancel",
+      "story": [
+       "A room cancelled the night before is as good as empty.",
+       "OTA bookings cancel at more than three times the rate of direct or corporate channels."
+      ],
+      "sql": "SELECT CHANNEL, CANCELLATION_RATE_PCT FROM AIHOL_DEMO.TV.DEMO_CHANNEL_CANCELLATIONS ORDER BY CANCELLATION_RATE_PCT DESC",
+      "view": {
+       "type": "bar",
+       "x": "CHANNEL",
+       "y": "CANCELLATION_RATE_PCT",
+       "label": "Cancellation rate by booking channel",
+       "format": "percent"
+      },
+      "took": [
+       "TV-RM1"
+      ],
+      "outcome": "The revenue team knows which channels need overbooking protection before inventory is lost."
+     },
+     {
+      "id": "risky-mix",
+      "title": "The bookings most likely to go",
+      "story": [
+       "The model found the riskiest segment before they cancelled.",
+       "Long-lead OTA flexible bookings cancel at over 51%, against under 10% for everything else.",
+       "A nudge to advance-purchase rate or a deposit protects that revenue before the room goes empty."
+      ],
+      "sql": "SELECT SEGMENT, CANCELLATION_RATE_PCT, BOOKINGS FROM AIHOL_DEMO.TV.DEMO_RISKY_MIX ORDER BY CANCELLATION_RATE_PCT DESC",
+      "view": {
+       "type": "bar",
+       "x": "SEGMENT",
+       "y": "CANCELLATION_RATE_PCT",
+       "label": "Cancellation rate by risk segment",
+       "format": "percent"
+      },
+      "took": [
+       "TV-DS1"
+      ],
+      "outcome": "Revenue operations targets the right bookings for intervention, weeks before arrival."
+     },
+     {
+      "id": "manchester-problem",
+      "title": "The hotel with a problem",
+      "story": [
+       "Noise complaints at Halcyon House Manchester reached 38.7% of surveys from September, against 8% at the next hotel.",
+       "AI read 400 reviews in seconds and surfaced the signal a team would have missed for weeks.",
+       "The fix is room allocation away from the refurbishment works, not a staff retraining programme."
+      ],
+      "sql": "SELECT HOTEL_NAME, NOISE_SHARE_PCT FROM AIHOL_DEMO.TV.DEMO_HOTEL_NOISE ORDER BY NOISE_SHARE_PCT DESC",
+      "view": {
+       "type": "bar",
+       "x": "HOTEL_NAME",
+       "y": "NOISE_SHARE_PCT",
+       "label": "Share of surveys mentioning noise, from 1 Sep 2026",
+       "format": "percent"
+      },
+      "took": [
+       "TV-GX1"
+      ],
+      "outcome": "Guest experience acts on the right problem in the right hotel, not the whole estate."
+     },
+     {
+      "id": "recovery-list",
+      "title": "Win back the loyal guests today",
+      "story": [
+       "Gold and Platinum guests who asked for compensation were buried in 400 unread reviews.",
+       "AI found them, identified the topic and drafted a personalised reply for each one."
+      ],
+      "sql": "SELECT GUEST_ID, LOYALTY_TIER, HOTEL_NAME, TOPIC, CHANNEL FROM AIHOL_DEMO.TV.DEMO_RECOVERY",
+      "view": {
+       "type": "table",
+       "columns": [
+        {
+         "column": "GUEST_ID",
+         "label": "Guest"
+        },
+        {
+         "column": "LOYALTY_TIER",
+         "label": "Tier"
+        },
+        {
+         "column": "HOTEL_NAME",
+         "label": "Hotel"
+        },
+        {
+         "column": "TOPIC",
+         "label": "Complaint"
+        },
+        {
+         "column": "CHANNEL",
+         "label": "Channel"
+        }
+       ]
+      },
+      "took": [
+       "TV-GX1"
+      ],
+      "outcome": "Loyal guests get a personal reply before they book elsewhere."
+     }
+    ]
+   }
+  }
+ ],
+ "modules": [
+  {
+   "code": "TV-C0",
+   "title": "Tour the hotel group's data estate",
+   "persona": "Everyone",
+   "minutes": 10,
+   "prerequisites": "None. The travel data is generated in this account at install (`AIHOL.TRAVEL`)",
+   "optional": "",
+   "question": "What does a hotel group know about its rooms, its bookings and its guests, and where does it live?",
+   "build": [
+    "A one-page picture of Halcyon Hotels Group's data: hotels, guests, bookings, nightly occupancy, spend, surveys and reviews",
+    "Bookings, room revenue and cancellations by brand, and spend per stay by loyalty tier"
+   ],
+   "steps": [
+    {
+     "title": "Open Cortex Code",
+     "body": "1. At the top left of Snowsight, switch the toggle from **Home** to **CoCo**.\n2. Press **New session**.\n3. Paste each prompt in this module into the **How can I help?** box, and **Allow** the queries.",
+     "where": "the **CoCo** tab, **New session**",
+     "prompt": "",
+     "sql": "",
+     "expect": "the Cortex Code screen with a **How can I help?** box",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "See what the hotel group holds",
+     "body": "**Tip:** Halcyon Hotels Group and its brands are invented, and every guest is synthetic. Emails use reserved example domains and phone numbers are reserved for drama, so none belongs to a real person.",
+     "where": "",
+     "prompt": "Describe the travel data in AIHOL.TRAVEL: TV_HOTELS, TV_GUESTS, TV_BOOKINGS, TV_HOTEL_NIGHTS, TV_ANCILLARY_SPEND, TV_GUEST_SURVEYS and TV_GUEST_REVIEWS, plus the guest folio PDFs on stage @AIHOL.TRAVEL.TV_FOLIO_PDFS. Give row counts, the key columns and how the tables join (HOTEL_ID, GUEST_ID, BOOKING_ID). Don't ask which database to use.",
+     "sql": "",
+     "expect": "24 hotels, 30,000 guests, 167,708 bookings, 4,392 hotel nights, 188,175 ancillary charges, 34,536 surveys, 400 reviews and 100 folio PDFs",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "See where the money comes from",
+     "body": "",
+     "where": "",
+     "prompt": "Using AIHOL.TRAVEL.TV_BOOKINGS joined to TV_HOTELS on HOTEL_ID, show bookings, room revenue on stays (ROOM_REVENUE_GBP where STATUS = 'Stayed') and the cancellation rate (IS_CANCELLED) by BRAND. Then, from TV_GUESTS joined to their stayed bookings and TV_ANCILLARY_SPEND, show guests and ancillary spend per stay by LOYALTY_TIER. Sort each by the largest first.",
+     "sql": "",
+     "expect": "Halcyon House earns the most room revenue (£34.6m); Platinum guests spend £135.53 per stay on extras against £42.01 for Blue",
+     "checkId": "",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "core",
+   "industry": "tv",
+   "sqlPath": "industries/tv/core/C0_tour.sql",
+   "sql": "-- TV-C0 answer key: the Halcyon Hotels Group data estate in one look\nSELECT 'TV_HOTELS' AS TABLE_NAME, COUNT(*) AS ROWS_ FROM AIHOL.TRAVEL.TV_HOTELS\nUNION ALL SELECT 'TV_GUESTS', COUNT(*) FROM AIHOL.TRAVEL.TV_GUESTS\nUNION ALL SELECT 'TV_BOOKINGS', COUNT(*) FROM AIHOL.TRAVEL.TV_BOOKINGS\nUNION ALL SELECT 'TV_HOTEL_NIGHTS', COUNT(*) FROM AIHOL.TRAVEL.TV_HOTEL_NIGHTS\nUNION ALL SELECT 'TV_ANCILLARY_SPEND', COUNT(*) FROM AIHOL.TRAVEL.TV_ANCILLARY_SPEND\nUNION ALL SELECT 'TV_GUEST_SURVEYS', COUNT(*) FROM AIHOL.TRAVEL.TV_GUEST_SURVEYS\nUNION ALL SELECT 'TV_GUEST_REVIEWS', COUNT(*) FROM AIHOL.TRAVEL.TV_GUEST_REVIEWS;\n\n-- Bookings, room revenue on stays and cancellation rate by brand\nSELECT h.BRAND, COUNT(*) AS BOOKINGS, ROUND(SUM(IFF(b.STATUS = 'Stayed', b.ROOM_REVENUE_GBP, 0))) AS ROOM_REVENUE_GBP,\n       ROUND(AVG(IFF(b.IS_CANCELLED, 1, 0)) * 100, 1) AS CANCELLATION_PCT\n  FROM AIHOL.TRAVEL.TV_BOOKINGS b JOIN AIHOL.TRAVEL.TV_HOTELS h USING (HOTEL_ID)\n GROUP BY 1 ORDER BY ROOM_REVENUE_GBP DESC;\n\n-- Guests and ancillary spend per stay by loyalty tier\nSELECT g.LOYALTY_TIER, COUNT(DISTINCT g.GUEST_ID) AS GUESTS,\n       ROUND(SUM(a.AMOUNT_GBP) / COUNT(DISTINCT b.BOOKING_ID), 2) AS ANCILLARY_PER_STAY_GBP\n  FROM AIHOL.TRAVEL.TV_GUESTS g\n  JOIN AIHOL.TRAVEL.TV_BOOKINGS b ON b.GUEST_ID = g.GUEST_ID AND b.STATUS = 'Stayed'\n  LEFT JOIN AIHOL.TRAVEL.TV_ANCILLARY_SPEND a ON a.BOOKING_ID = b.BOOKING_ID\n GROUP BY 1 ORDER BY ANCILLARY_PER_STAY_GBP DESC;\n"
+  },
+  {
+   "code": "TV-RM1",
+   "title": "Know what every room is earning",
+   "persona": "Revenue Manager",
+   "minutes": 30,
+   "prerequisites": "TV-C0",
+   "optional": "",
+   "question": "Where and when are our rooms worth most, and which channels bring bookings that actually stay?",
+   "build": [
+    "Semantic view `ANALYTICS.TV_REVENUE_SV`: one definition of occupancy, ADR (average daily rate), RevPAR (revenue per available room) and cancellations",
+    "Answers by month, city and channel from that one definition"
+   ],
+   "steps": [
+    {
+     "title": "Define the revenue numbers once",
+     "body": "**Tip:** RevPAR is occupancy times ADR. Defining all three once stops every team computing them a little differently.",
+     "where": "",
+     "prompt": "Create the semantic view AIHOL.ANALYTICS.TV_REVENUE_SV over AIHOL.TRAVEL: logical tables nights (TV_HOTEL_NIGHTS, key HOTEL_ID and STAY_DATE), hotels (TV_HOTELS, key HOTEL_ID) and bookings (TV_BOOKINGS, key BOOKING_ID), with nights and bookings both joined to hotels on HOTEL_ID. Dimensions: hotels.hotel_id, hotels.hotel_name, hotels.brand, hotels.city, hotels.country, nights.stay_date, nights.stay_month (month of STAY_DATE), bookings.channel, bookings.rate_plan, bookings.room_type, bookings.status, bookings.arrival_month. Metrics: nights.occupancy_pct (SUM(ROOMS_SOLD) / SUM(ROOMS_AVAILABLE) x 100), nights.adr_gbp (SUM(ROOM_REVENUE_GBP) / SUM(ROOMS_SOLD)), nights.revpar_gbp (SUM(ROOM_REVENUE_GBP) / SUM(ROOMS_AVAILABLE)), nights.total_room_revenue_gbp, nights.total_rooms_sold, bookings.booking_count and bookings.cancellation_rate_pct (share of IS_CANCELLED x 100). Don't give a metric the same name as a column. Add synonyms such as ADR and RevPAR. Don't ask which source to use.",
+     "sql": "",
+     "expect": "the semantic view created, with 3 tables, 12 dimensions and 7 metrics",
+     "checkId": "tv_rm1_semantic_view",
+     "pasteInto": ""
+    },
+    {
+     "title": "Read the season",
+     "body": "",
+     "where": "",
+     "prompt": "Using the semantic view AIHOL.ANALYTICS.TV_REVENUE_SV, show occupancy, ADR and RevPAR by stay month from June to November 2026.",
+     "sql": "",
+     "expect": "August peaks at 75.8% occupancy, £253.68 ADR and £192.33 RevPAR; November is the low at 56.3% and £105.31 RevPAR",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Find where rooms are worth most",
+     "body": "**Tip:** Edinburgh's lead is rate, not occupancy: the festival month lets the hotels charge far more for the same rooms.",
+     "where": "",
+     "prompt": "Using the semantic view AIHOL.ANALYTICS.TV_REVENUE_SV, which 5 city and stay month combinations had the highest RevPAR, with their ADR and occupancy?",
+     "sql": "",
+     "expect": "Edinburgh in August leads at £331.52 RevPAR (£434.91 ADR, 76.2% occupancy), ahead of Paris at £283.11",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "See which channels stick",
+     "body": "**Important:** a cancelled room has to be resold. TV-DS1 finds which bookings are about to cancel before they do.",
+     "where": "",
+     "prompt": "Using the semantic view AIHOL.ANALYTICS.TV_REVENUE_SV, show bookings and the cancellation rate by booking channel, highest cancellation rate first.",
+     "sql": "",
+     "expect": "OTA bookings cancel at 21.3%, against about 8% for direct web, app, phone and corporate",
+     "checkId": "",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "vignette",
+   "industry": "tv",
+   "track": "Revenue Manager",
+   "sqlPath": "industries/tv/modules/tv-rm1_revenue_pulse/tv-rm1.sql",
+   "sql": "-- TV-RM1 answer key\n-- 1. One definition of occupancy, ADR and RevPAR for Analyst, agents and dashboards\nCREATE OR REPLACE SEMANTIC VIEW AIHOL.ANALYTICS.TV_REVENUE_SV\n  TABLES (\n    nights AS AIHOL.TRAVEL.TV_HOTEL_NIGHTS PRIMARY KEY (HOTEL_ID, STAY_DATE) WITH SYNONYMS = ('hotel nights', 'room nights', 'occupancy') COMMENT = 'One row per hotel per night, June to November 2026',\n    hotels AS AIHOL.TRAVEL.TV_HOTELS PRIMARY KEY (HOTEL_ID) WITH SYNONYMS = ('hotels', 'properties') COMMENT = 'One row per Halcyon hotel',\n    bookings AS AIHOL.TRAVEL.TV_BOOKINGS PRIMARY KEY (BOOKING_ID) WITH SYNONYMS = ('reservations', 'bookings') COMMENT = 'One row per booking, arrivals June to November 2026'\n  )\n  RELATIONSHIPS (\n    night_hotel AS nights (HOTEL_ID) REFERENCES hotels,\n    booking_hotel AS bookings (HOTEL_ID) REFERENCES hotels\n  )\n  FACTS (\n    nights.rooms_available AS ROOMS_AVAILABLE,\n    bookings.lead_days AS LEAD_DAYS\n  )\n  DIMENSIONS (\n    hotels.hotel_id AS HOTEL_ID, hotels.hotel_name AS HOTEL_NAME, hotels.brand AS BRAND,\n    hotels.city AS CITY, hotels.country AS COUNTRY,\n    nights.stay_date AS STAY_DATE WITH SYNONYMS = ('night', 'date'),\n    nights.stay_month AS DATE_TRUNC('month', STAY_DATE) WITH SYNONYMS = ('month'),\n    bookings.channel AS CHANNEL WITH SYNONYMS = ('booking channel', 'source'),\n    bookings.rate_plan AS RATE_PLAN WITH SYNONYMS = ('rate', 'rate code'),\n    bookings.room_type AS ROOM_TYPE, bookings.status AS STATUS,\n    bookings.arrival_month AS DATE_TRUNC('month', ARRIVAL_DATE)\n  )\n  METRICS (\n    nights.occupancy_pct AS ROUND(SUM(ROOMS_SOLD) / NULLIF(SUM(ROOMS_AVAILABLE), 0) * 100, 1) WITH SYNONYMS = ('occupancy', 'occupancy rate') COMMENT = 'Rooms sold over rooms available, per cent',\n    nights.adr_gbp AS ROUND(SUM(ROOM_REVENUE_GBP) / NULLIF(SUM(ROOMS_SOLD), 0), 2) WITH SYNONYMS = ('ADR', 'average daily rate', 'average room rate') COMMENT = 'Room revenue per room sold, GBP',\n    nights.revpar_gbp AS ROUND(SUM(ROOM_REVENUE_GBP) / NULLIF(SUM(ROOMS_AVAILABLE), 0), 2) WITH SYNONYMS = ('RevPAR', 'revenue per available room') COMMENT = 'Room revenue per room available, GBP',\n    nights.total_room_revenue_gbp AS SUM(ROOM_REVENUE_GBP) WITH SYNONYMS = ('room revenue', 'rooms revenue'),\n    nights.total_rooms_sold AS SUM(ROOMS_SOLD) WITH SYNONYMS = ('room nights sold'),\n    bookings.booking_count AS COUNT(BOOKING_ID) WITH SYNONYMS = ('number of bookings'),\n    bookings.cancellation_rate_pct AS ROUND(AVG(IFF(IS_CANCELLED, 1, 0)) * 100, 1) WITH SYNONYMS = ('cancellation rate', 'cancellations')\n  )\n  COMMENT = 'Halcyon revenue: one definition of occupancy, ADR, RevPAR and cancellations (TV-RM1)';\n\nSELECT * FROM SEMANTIC_VIEW(AIHOL.ANALYTICS.TV_REVENUE_SV\n    DIMENSIONS nights.stay_month METRICS nights.occupancy_pct, nights.adr_gbp, nights.revpar_gbp)\n ORDER BY STAY_MONTH;\n\n-- 2. Where and when are rooms worth most? (Edinburgh in August, the festival)\nSELECT * FROM SEMANTIC_VIEW(AIHOL.ANALYTICS.TV_REVENUE_SV\n    DIMENSIONS hotels.city, nights.stay_month METRICS nights.revpar_gbp, nights.adr_gbp, nights.occupancy_pct)\n ORDER BY REVPAR_GBP DESC LIMIT 5;\n\n-- 3. Which channels bring bookings that stick?\nSELECT * FROM SEMANTIC_VIEW(AIHOL.ANALYTICS.TV_REVENUE_SV\n    DIMENSIONS bookings.channel METRICS bookings.booking_count, bookings.cancellation_rate_pct)\n ORDER BY CANCELLATION_RATE_PCT DESC;\n"
+  },
+  {
+   "code": "TV-DS1",
+   "title": "Find the bookings about to cancel",
+   "persona": "Data Scientist",
+   "minutes": 35,
+   "prerequisites": "TV-C0",
+   "optional": "",
+   "question": "Which bookings on the books are likely to cancel, so revenue can overbook safely and reach out first?",
+   "build": [
+    "Table `ML.TV_BOOKING_FEATURES`: each booking's hotel, channel, rate plan, lead time, length, rate, guest tier and prior stays, and whether it cancelled",
+    "Classification model `ML.TV_CANCELLATION_MODEL`, trained in SQL on June to October arrivals",
+    "Table `ML.TV_CANCELLATION_SCORES`: a cancellation probability for every November arrival"
+   ],
+   "steps": [
+    {
+     "title": "Build the features",
+     "body": "",
+     "where": "",
+     "prompt": "Create the table AIHOL.ML.TV_BOOKING_FEATURES with one row per BOOKING_ID from AIHOL.TRAVEL.TV_BOOKINGS: ARRIVAL_DATE, BRAND and CITY (from TV_HOTELS on HOTEL_ID), CHANNEL, RATE_PLAN, ROOM_TYPE, LEAD_DAYS, NIGHTS, ADR_GBP, ARRIVAL_DAY (day name of ARRIVAL_DATE), LOYALTY_TIER (from TV_GUESTS on GUEST_ID), PRIOR_STAYS (the guest's bookings with STATUS = 'Stayed' and DEPARTURE_DATE on or before this booking's BOOKED_ON, 0 if none) and IS_CANCELLED. Then show the total, the number cancelled, and how many arrive before and from 1 November 2026. Don't ask which source to use.",
+     "sql": "",
+     "expect": "167,708 bookings, 21,317 cancelled (12.7%); 145,135 arrive June to October and 22,573 in November",
+     "checkId": "tv_ds1_features",
+     "pasteInto": ""
+    },
+    {
+     "title": "Train the model",
+     "body": "**Tip:** training on earlier arrivals and scoring later ones is how you'd use it for real: the model never sees November.",
+     "where": "",
+     "prompt": "Train a Snowflake ML classification model AIHOL.ML.TV_CANCELLATION_MODEL on the rows of AIHOL.ML.TV_BOOKING_FEATURES with ARRIVAL_DATE before 1 November 2026, target IS_CANCELLED, using BRAND, CITY, CHANNEL, RATE_PLAN, ROOM_TYPE, LEAD_DAYS, NIGHTS, ADR_GBP, ARRIVAL_DAY, LOYALTY_TIER and PRIOR_STAYS. Then show its global evaluation metrics and feature importance.",
+     "sql": "",
+     "expect": "the model trained in about 30 seconds with an AUC of 0.76; LEAD_DAYS and ADR_GBP are the top features",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Score November and find the risky mix",
+     "body": "**Important:** the model was right on bookings it never saw. Of the 1,683 November bookings scoring 0.4 or more, 809 cancelled.\n**Tip:** a deposit or a nudge to an advance purchase rate on long-lead OTA flexible bookings protects that revenue.",
+     "where": "",
+     "prompt": "Create AIHOL.ML.TV_CANCELLATION_SCORES with BOOKING_ID, ARRIVAL_DATE, CHANNEL, RATE_PLAN, LEAD_DAYS, IS_CANCELLED and CANCEL_PROBABILITY (the probability of TRUE) from AIHOL.ML.TV_CANCELLATION_MODEL for every booking in TV_BOOKING_FEATURES arriving from 1 November 2026. Then compare the average CANCEL_PROBABILITY with the actual cancellation rate for OTA bookings on a Flexible rate made 60 or more days ahead against all other bookings, and the same by RATE_PLAN.",
+     "sql": "",
+     "expect": "22,573 bookings scored. Long-lead OTA flexible bookings score 0.51 and 48% really cancelled, against 0.10 and 10% for everything else; advance purchase scores 0.03",
+     "checkId": "tv_ds1_scored",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "vignette",
+   "industry": "tv",
+   "track": "Data Scientist",
+   "sqlPath": "industries/tv/modules/tv-ds1_cancellation_risk/tv-ds1.sql",
+   "sql": "-- TV-DS1 answer key: which bookings will cancel, from what we knew when they were made\nCREATE OR REPLACE TABLE AIHOL.ML.TV_BOOKING_FEATURES AS\nWITH p AS (\n    SELECT b.BOOKING_ID, COUNT(s.BOOKING_ID) AS PRIOR_STAYS\n      FROM AIHOL.TRAVEL.TV_BOOKINGS b\n      LEFT JOIN AIHOL.TRAVEL.TV_BOOKINGS s\n        ON s.GUEST_ID = b.GUEST_ID AND s.STATUS = 'Stayed' AND s.DEPARTURE_DATE <= b.BOOKED_ON\n     GROUP BY 1\n)\nSELECT b.BOOKING_ID, b.ARRIVAL_DATE, h.BRAND, h.CITY, b.CHANNEL, b.RATE_PLAN, b.ROOM_TYPE,\n       b.LEAD_DAYS, b.NIGHTS, b.ADR_GBP, DAYNAME(b.ARRIVAL_DATE) AS ARRIVAL_DAY,\n       g.LOYALTY_TIER, p.PRIOR_STAYS, b.IS_CANCELLED\n  FROM AIHOL.TRAVEL.TV_BOOKINGS b\n  JOIN AIHOL.TRAVEL.TV_HOTELS h USING (HOTEL_ID)\n  JOIN AIHOL.TRAVEL.TV_GUESTS g USING (GUEST_ID)\n  JOIN p USING (BOOKING_ID);\n\nSELECT COUNT(*) AS BOOKINGS, COUNT_IF(IS_CANCELLED) AS CANCELLED,\n       COUNT_IF(ARRIVAL_DATE < '2026-11-01') AS TRAINING_ROWS, COUNT_IF(ARRIVAL_DATE >= '2026-11-01') AS NOVEMBER_ROWS\n  FROM AIHOL.ML.TV_BOOKING_FEATURES;\n\n-- Train on arrivals June to October, in SQL\nCREATE OR REPLACE SNOWFLAKE.ML.CLASSIFICATION AIHOL.ML.TV_CANCELLATION_MODEL(\n    INPUT_DATA => SYSTEM$QUERY_REFERENCE('SELECT BRAND, CITY, CHANNEL, RATE_PLAN, ROOM_TYPE, LEAD_DAYS, NIGHTS, ADR_GBP, ARRIVAL_DAY, LOYALTY_TIER, PRIOR_STAYS, IS_CANCELLED FROM AIHOL.ML.TV_BOOKING_FEATURES WHERE ARRIVAL_DATE < ''2026-11-01'''),\n    TARGET_COLNAME => 'IS_CANCELLED');\n\nCALL AIHOL.ML.TV_CANCELLATION_MODEL!SHOW_GLOBAL_EVALUATION_METRICS();\nCALL AIHOL.ML.TV_CANCELLATION_MODEL!SHOW_FEATURE_IMPORTANCE();\n\n-- Score November's arrivals, which the model never saw\nCREATE OR REPLACE TABLE AIHOL.ML.TV_CANCELLATION_SCORES AS\nSELECT BOOKING_ID, ARRIVAL_DATE, CHANNEL, RATE_PLAN, LEAD_DAYS, IS_CANCELLED,\n       AIHOL.ML.TV_CANCELLATION_MODEL!PREDICT(INPUT_DATA => OBJECT_CONSTRUCT(*)):probability:\"True\"::FLOAT AS CANCEL_PROBABILITY\n  FROM AIHOL.ML.TV_BOOKING_FEATURES\n WHERE ARRIVAL_DATE >= '2026-11-01';\n\n-- the planted mix: long-lead OTA bookings on a flexible rate\nSELECT CHANNEL = 'OTA' AND RATE_PLAN = 'Flexible' AND LEAD_DAYS >= 60 AS LONG_LEAD_OTA_FLEXIBLE, COUNT(*) AS BOOKINGS,\n       ROUND(AVG(CANCEL_PROBABILITY), 2) AS AVG_CANCEL_PROBABILITY, ROUND(AVG(IFF(IS_CANCELLED, 1, 0)), 2) AS ACTUAL_CANCEL_RATE\n  FROM AIHOL.ML.TV_CANCELLATION_SCORES GROUP BY 1 ORDER BY 1;\n\nSELECT RATE_PLAN, COUNT(*) AS BOOKINGS, ROUND(AVG(CANCEL_PROBABILITY), 2) AS AVG_CANCEL_PROBABILITY,\n       ROUND(AVG(IFF(IS_CANCELLED, 1, 0)), 2) AS ACTUAL_CANCEL_RATE\n  FROM AIHOL.ML.TV_CANCELLATION_SCORES GROUP BY 1 ORDER BY 3 DESC;\n\n-- how well do the riskiest scores pick out real cancellations?\nSELECT CANCEL_PROBABILITY >= 0.4 AS HIGH_RISK, COUNT(*) AS BOOKINGS, COUNT_IF(IS_CANCELLED) AS CANCELLED\n  FROM AIHOL.ML.TV_CANCELLATION_SCORES GROUP BY 1 ORDER BY 1;\n"
+  },
+  {
+   "code": "TV-GX1",
+   "title": "Hear every guest, put it right",
+   "persona": "Guest Experience",
+   "minutes": 35,
+   "prerequisites": "TV-C0",
+   "optional": "",
+   "question": "What are guests unhappy about, which hotel has a problem, and which loyal guests do we need to win back today?",
+   "build": [
+    "Table `ANALYTICS.TV_REVIEW_INSIGHTS`: sentiment, topic and compensation request for every review and complaint email, written by AI SQL",
+    "Table `ANALYTICS.TV_SERVICE_RECOVERY`: unhappy Gold and Platinum guests with a drafted reply",
+    "Table `ANALYTICS.TV_FOLIO_FIELDS`: the total read from 100 guest folio PDFs, checked against the ledger"
+   ],
+   "steps": [
+    {
+     "title": "Read every review once",
+     "body": "**Tip:** score once into a table, then query it as often as you like. Running AI functions again on the same text spends credits again.",
+     "where": "",
+     "prompt": "Create the table AIHOL.ANALYTICS.TV_REVIEW_INSIGHTS from all 400 rows in AIHOL.TRAVEL.TV_GUEST_REVIEWS, with REVIEW_ID, BOOKING_ID, GUEST_ID, HOTEL_ID, CHANNEL, REVIEW_TEXT, SENTIMENT from AI_SENTIMENT (the overall label), TOPIC from AI_CLASSIFY with these labels: noisy room, slow check-in, room cleanliness, billing error, friendly staff, great location, comfortable room, breakfast; and WANTS_COMPENSATION from AI_FILTER (does the guest ask for a refund, compensation or loyalty points?). Don't ask which source to use.",
+     "sql": "",
+     "expect": "400 rows, each with a sentiment, one of 8 topics and a flag; 44 guests ask for compensation",
+     "checkId": "tv_gx1_insights",
+     "pasteInto": ""
+    },
+    {
+     "title": "Check AI against the answer key",
+     "body": "**Tip:** this pack's reviews were written by AI from known facts, so you can measure accuracy. With your own reviews you'd label a few hundred by hand.",
+     "where": "",
+     "prompt": "In AIHOL.ANALYTICS.TV_REVIEW_INSIGHTS, compare TOPIC and WANTS_COMPENSATION with GENERATED_TOPIC and GENERATED_COMPENSATION in AIHOL.TRAVEL.TV_GUEST_REVIEWS (joined on REVIEW_ID). Show the share that match for each, and how many compensation requests AI found against the key.",
+     "sql": "",
+     "expect": "topic 86.5% and compensation 99.3% match; 44 requests found against 41 in the key",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Find the hotel with a problem",
+     "body": "**Important:** Manchester is being refurbished. The noise is a building problem, so the fix is room allocation away from the works, not staff training.",
+     "where": "",
+     "prompt": "From AIHOL.ANALYTICS.TV_REVIEW_INSIGHTS, show reviews and negative reviews by TOPIC, with one sentence from AI_AGG over the negative reviews that says what went wrong. Then, from AIHOL.TRAVEL.TV_GUEST_SURVEYS submitted from 1 September 2026 joined to TV_HOTELS, show the 5 hotels with the highest share of surveys whose TOPIC is noisy room, with their average OVERALL_SCORE.",
+     "sql": "",
+     "expect": "slow check-in has the most negative reviews (24); Halcyon House Manchester has 38.7% noise complaints and a 6.44 average score, against 8.1% at the next hotel",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Win back loyal guests",
+     "body": "**Tip:** a person still sends the reply. AI drafts it so guest relations can answer the same day.",
+     "where": "",
+     "prompt": "Create the table AIHOL.ANALYTICS.TV_SERVICE_RECOVERY from AIHOL.ANALYTICS.TV_REVIEW_INSIGHTS joined to AIHOL.TRAVEL.TV_GUESTS on GUEST_ID, keeping negative reviews where WANTS_COMPENSATION is TRUE and LOYALTY_TIER is Gold or Platinum. Columns: REVIEW_ID, GUEST_ID, LOYALTY_TIER, HOTEL_ID, TOPIC, SENTIMENT and DRAFT_REPLY from AI_COMPLETE with claude-sonnet-4-5: a warm reply under 90 words that apologises for the topic and offers 5,000 loyalty points, in UK English with no placeholders.",
+     "sql": "",
+     "expect": "10 Gold and Platinum guests, each with a drafted reply",
+     "checkId": "tv_gx1_recovery",
+     "pasteInto": ""
+    },
+    {
+     "title": "Check the disputed folios",
+     "body": "",
+     "where": "",
+     "prompt": "Create the table AIHOL.ANALYTICS.TV_FOLIO_FIELDS with one row per PDF on stage @AIHOL.TRAVEL.TV_FOLIO_PDFS (use DIRECTORY): FILE_NAME (the relative path) and FIELDS from AI_EXTRACT with TO_FILE, pulling the booking number and the total charged in pounds as a number. Then join to AIHOL.TRAVEL.TV_FOLIO_KEY on FILE_NAME, and compare each total with the ledger: ROOM_REVENUE_GBP from TV_BOOKINGS plus the sum of AMOUNT_GBP from TV_ANCILLARY_SPEND for that BOOKING_ID. Show how many match, how many don't, and how many of those that don't had a survey TOPIC of billing error.",
+     "sql": "",
+     "expect": "100 folios read; 70 match the ledger and 30 don't, and all 30 are guests who reported a billing error",
+     "checkId": "tv_gx1_folios",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "vignette",
+   "industry": "tv",
+   "track": "Guest Experience",
+   "sqlPath": "industries/tv/modules/tv-gx1_guest_reviews/tv-gx1.sql",
+   "sql": "-- TV-GX1 answer key\n-- 1. Read every review once with AI SQL\nCREATE OR REPLACE TABLE AIHOL.ANALYTICS.TV_REVIEW_INSIGHTS AS\nSELECT REVIEW_ID, BOOKING_ID, GUEST_ID, HOTEL_ID, CHANNEL, REVIEW_TEXT,\n       AI_SENTIMENT(REVIEW_TEXT):categories[0]:sentiment::VARCHAR AS SENTIMENT,\n       AI_CLASSIFY(REVIEW_TEXT, ['noisy room', 'slow check-in', 'room cleanliness', 'billing error',\n                                 'friendly staff', 'great location', 'comfortable room', 'breakfast']):labels[0]::VARCHAR AS TOPIC,\n       AI_FILTER(PROMPT('Does the guest ask for a refund, compensation or loyalty points? {0}', REVIEW_TEXT)) AS WANTS_COMPENSATION\n  FROM AIHOL.TRAVEL.TV_GUEST_REVIEWS;\n\n-- 2. Accuracy against the facts each review was written from\nSELECT ROUND(AVG(IFF(i.TOPIC = r.GENERATED_TOPIC, 1, 0)) * 100, 1) AS PCT_TOPIC_MATCH,\n       ROUND(AVG(IFF(i.WANTS_COMPENSATION = r.GENERATED_COMPENSATION, 1, 0)) * 100, 1) AS PCT_COMPENSATION_MATCH,\n       COUNT_IF(i.WANTS_COMPENSATION) AS COMPENSATION_FOUND, COUNT_IF(r.GENERATED_COMPENSATION) AS COMPENSATION_KEY\n  FROM AIHOL.ANALYTICS.TV_REVIEW_INSIGHTS i JOIN AIHOL.TRAVEL.TV_GUEST_REVIEWS r USING (REVIEW_ID);\n\n-- 3. What do unhappy guests write about, and where? (the Manchester refurbishment)\nSELECT TOPIC, COUNT(*) AS REVIEWS, COUNT_IF(SENTIMENT = 'negative') AS NEGATIVE,\n       AI_AGG(IFF(SENTIMENT = 'negative', REVIEW_TEXT, NULL), 'In one sentence, what went wrong for these guests?') AS WHAT_WENT_WRONG\n  FROM AIHOL.ANALYTICS.TV_REVIEW_INSIGHTS GROUP BY 1 ORDER BY NEGATIVE DESC;\n\nSELECT h.HOTEL_NAME, COUNT(*) AS SURVEYS, COUNT_IF(s.TOPIC = 'noisy room') AS NOISE_COMPLAINTS,\n       ROUND(AVG(IFF(s.TOPIC = 'noisy room', 1, 0)) * 100, 1) AS NOISE_PCT, ROUND(AVG(s.OVERALL_SCORE), 2) AS AVG_SCORE\n  FROM AIHOL.TRAVEL.TV_GUEST_SURVEYS s JOIN AIHOL.TRAVEL.TV_HOTELS h USING (HOTEL_ID)\n WHERE s.SUBMITTED_ON >= '2026-09-01'\n GROUP BY 1 ORDER BY NOISE_PCT DESC LIMIT 5;\n\n-- 4. Service recovery: loyal guests who are unhappy and want something back, with a drafted reply\nCREATE OR REPLACE TABLE AIHOL.ANALYTICS.TV_SERVICE_RECOVERY AS\nSELECT i.REVIEW_ID, i.GUEST_ID, g.LOYALTY_TIER, i.HOTEL_ID, i.TOPIC, i.SENTIMENT,\n       AI_COMPLETE('claude-sonnet-4-5',\n           'You are guest relations at Halcyon Hotels Group. Write a short, warm reply (under 90 words) to this '\n           || g.LOYALTY_TIER || ' tier guest that apologises for the ' || i.TOPIC\n           || ' and offers 5,000 loyalty points. Use UK English and no placeholders. Review: ' || i.REVIEW_TEXT) AS DRAFT_REPLY\n  FROM AIHOL.ANALYTICS.TV_REVIEW_INSIGHTS i\n  JOIN AIHOL.TRAVEL.TV_GUESTS g USING (GUEST_ID)\n WHERE i.SENTIMENT = 'negative' AND i.WANTS_COMPENSATION AND g.LOYALTY_TIER IN ('Gold', 'Platinum');\n\nSELECT COUNT(*) AS GUESTS_TO_RECOVER, LISTAGG(DISTINCT LOYALTY_TIER, ', ') AS TIERS FROM AIHOL.ANALYTICS.TV_SERVICE_RECOVERY;\n\n-- 5. Read the guest folios and check them against the hotel ledger\nCREATE OR REPLACE TABLE AIHOL.ANALYTICS.TV_FOLIO_FIELDS AS\nSELECT RELATIVE_PATH AS FILE_NAME,\n       AI_EXTRACT(TO_FILE('@AIHOL.TRAVEL.TV_FOLIO_PDFS', RELATIVE_PATH),\n                  {'booking': 'booking number', 'total': 'total charged in pounds, number only'}) AS FIELDS\n  FROM DIRECTORY(@AIHOL.TRAVEL.TV_FOLIO_PDFS);\n\nWITH ledger AS (\n    SELECT b.BOOKING_ID, b.ROOM_REVENUE_GBP + COALESCE(SUM(a.AMOUNT_GBP), 0) AS LEDGER_TOTAL_GBP\n      FROM AIHOL.TRAVEL.TV_BOOKINGS b LEFT JOIN AIHOL.TRAVEL.TV_ANCILLARY_SPEND a USING (BOOKING_ID)\n     WHERE b.BOOKING_ID IN (SELECT BOOKING_ID FROM AIHOL.TRAVEL.TV_FOLIO_KEY)\n     GROUP BY b.BOOKING_ID, b.ROOM_REVENUE_GBP\n)\nSELECT COUNT(*) AS FOLIOS,\n       COUNT_IF(ABS(TRY_TO_NUMBER(f.FIELDS:response:total::VARCHAR, 10, 2) - l.LEDGER_TOTAL_GBP) < 0.01) AS MATCH_LEDGER,\n       COUNT_IF(ABS(TRY_TO_NUMBER(f.FIELDS:response:total::VARCHAR, 10, 2) - l.LEDGER_TOTAL_GBP) >= 0.01) AS OVERCHARGED,\n       COUNT_IF(ABS(TRY_TO_NUMBER(f.FIELDS:response:total::VARCHAR, 10, 2) - l.LEDGER_TOTAL_GBP) >= 0.01 AND s.TOPIC = 'billing error') AS OVERCHARGED_AND_COMPLAINED\n  FROM AIHOL.ANALYTICS.TV_FOLIO_FIELDS f\n  JOIN AIHOL.TRAVEL.TV_FOLIO_KEY k USING (FILE_NAME)\n  JOIN ledger l USING (BOOKING_ID)\n  LEFT JOIN AIHOL.TRAVEL.TV_GUEST_SURVEYS s ON s.BOOKING_ID = k.BOOKING_ID;\n"
+  },
+  {
+   "code": "TV-AI1",
+   "title": "Build a revenue assistant for every hotel",
+   "persona": "AI Builder",
+   "minutes": 35,
+   "prerequisites": "TV-RM1 (the semantic view `ANALYTICS.TV_REVENUE_SV`), or Fast-forward `tv_revenue_sv`",
+   "optional": "",
+   "question": "Can a general manager ask how their hotel is trading, or check one property, without waiting for the revenue team?",
+   "build": [
+    "Function `AGENTS.TV_HOTEL_SNAPSHOT`: one hotel's November occupancy, ADR, RevPAR and cancellations, and what guests say",
+    "Agent `AGENTS.TV_REVENUE_ASSISTANT`: revenue questions through `TV_REVENUE_SV`, single hotels through the snapshot tool"
+   ],
+   "steps": [
+    {
+     "title": "Start from the revenue semantic view",
+     "body": "If you did TV-RM1, skip this step.\n1. At the top of this page, press **Fast-forward**.\n2. Choose **Hotel revenue semantic view**, then **Run**.\n**Tip:** Fast-forward builds TV-RM1's semantic view in your own database, so you can start here.",
+     "where": "",
+     "prompt": "",
+     "sql": "",
+     "expect": "**Completed with Fast-forward** on this page",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Give the agent a hotel snapshot tool",
+     "body": "**Tip:** test the function with a literal hotel ID. Calling it once per row of a table isn't supported for a function like this.",
+     "where": "",
+     "prompt": "Create the function AIHOL.AGENTS.TV_HOTEL_SNAPSHOT(HOTEL_CODE VARCHAR) returning VARIANT (name the argument HOTEL_CODE, so it doesn't clash with the HOTEL_ID column): one hotel from AIHOL.TRAVEL.TV_HOTELS with its name, brand, city and rooms; its November 2026 occupancy, ADR and RevPAR from AIHOL.TRAVEL.TV_HOTEL_NIGHTS (STAY_DATE from 1 November); the cancellation rate of its November arrivals from AIHOL.TRAVEL.TV_BOOKINGS; and its average OVERALL_SCORE and most common complaint (TOPIC on surveys scoring 6 or less) from AIHOL.TRAVEL.TV_GUEST_SURVEYS submitted from 1 September. Use joins to grouped subqueries, not correlated subqueries. Return an error object when there's no such hotel. Test it on HT06.",
+     "sql": "",
+     "expect": "a JSON object for HT06 (Halcyon House Manchester): 58.8% occupancy, £154.48 ADR, £90.87 RevPAR and 11.6% cancellations in November, a 6.44 survey score and noisy room as the top complaint",
+     "checkId": "tv_ai1_tool",
+     "pasteInto": ""
+    },
+    {
+     "title": "Build the revenue assistant",
+     "body": "",
+     "where": "",
+     "prompt": "Create the Cortex Agent AIHOL.AGENTS.TV_REVENUE_ASSISTANT with two tools: HotelRevenue, a Cortex Analyst tool on the semantic view AIHOL.ANALYTICS.TV_REVENUE_SV, and HotelSnapshot, the function AIHOL.AGENTS.TV_HOTEL_SNAPSHOT (input hotel_code), both on warehouse AIHOL_WH. Instructions: answer briefly in pounds, give occupancy and cancellation rates as percentages, use HotelRevenue for questions by hotel, brand, city, month, channel or rate plan, and HotelSnapshot when given a hotel ID starting HT.",
+     "sql": "",
+     "expect": "the agent created",
+     "checkId": "tv_ai1_agent",
+     "pasteInto": ""
+    },
+    {
+     "title": "Ask it",
+     "body": "1. Ask: \"Which city had the highest RevPAR in August 2026?\"\n2. Ask: \"How is hotel HT06 doing in November, and what are guests complaining about?\"\n**Important:** the agent answers from the semantic view's definitions, so its numbers match TV-RM1.",
+     "where": "**AI & ML** > **Agents** > **TV_REVENUE_ASSISTANT** > **Preview**",
+     "prompt": "",
+     "sql": "",
+     "expect": "Edinburgh at £331.52 from HotelRevenue, then HT06's 58.8% occupancy, £90.87 RevPAR and noisy rooms from HotelSnapshot",
+     "checkId": "",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "vignette",
+   "industry": "tv",
+   "track": "AI Builder",
+   "sqlPath": "industries/tv/modules/tv-ai1_revenue_assistant/tv-ai1.sql",
+   "sql": "-- TV-AI1 answer key\n-- 1. A tool that reports on one hotel: November occupancy, ADR, RevPAR and cancellations, and what guests say\nCREATE OR REPLACE FUNCTION AIHOL.AGENTS.TV_HOTEL_SNAPSHOT(HOTEL_CODE VARCHAR)\nRETURNS VARIANT\nCOMMENT = 'Agent tool: one hotel, its November 2026 occupancy, ADR, RevPAR and cancellations, and its guest scores since September'\nAS\n$$\n    SELECT COALESCE(ARRAY_AGG(OBJECT_CONSTRUCT(\n               'hotel_id', h.HOTEL_ID, 'hotel_name', h.HOTEL_NAME, 'brand', h.BRAND, 'city', h.CITY, 'rooms', h.ROOMS,\n               'occupancy_pct_november', n.OCC, 'adr_gbp_november', n.ADR, 'revpar_gbp_november', n.REVPAR,\n               'cancellation_rate_pct_november_arrivals', b.CXL,\n               'avg_survey_score_since_september', s.SCORE, 'top_complaint_since_september', s.TOP_COMPLAINT))[0],\n             OBJECT_CONSTRUCT('error', 'No hotel with ID ' || HOTEL_CODE))\n      FROM AIHOL.TRAVEL.TV_HOTELS h\n      JOIN (SELECT HOTEL_ID,\n                   ROUND(SUM(ROOMS_SOLD) / SUM(ROOMS_AVAILABLE) * 100, 1) AS OCC,\n                   ROUND(SUM(ROOM_REVENUE_GBP) / NULLIF(SUM(ROOMS_SOLD), 0), 2) AS ADR,\n                   ROUND(SUM(ROOM_REVENUE_GBP) / SUM(ROOMS_AVAILABLE), 2) AS REVPAR\n              FROM AIHOL.TRAVEL.TV_HOTEL_NIGHTS WHERE STAY_DATE >= '2026-11-01' GROUP BY 1) n USING (HOTEL_ID)\n      JOIN (SELECT HOTEL_ID, ROUND(AVG(IFF(IS_CANCELLED, 1, 0)) * 100, 1) AS CXL\n              FROM AIHOL.TRAVEL.TV_BOOKINGS WHERE ARRIVAL_DATE >= '2026-11-01' GROUP BY 1) b USING (HOTEL_ID)\n      LEFT JOIN (SELECT HOTEL_ID, ROUND(AVG(OVERALL_SCORE), 2) AS SCORE,\n                        MODE(IFF(OVERALL_SCORE <= 6, TOPIC, NULL)) AS TOP_COMPLAINT\n                   FROM AIHOL.TRAVEL.TV_GUEST_SURVEYS WHERE SUBMITTED_ON >= '2026-09-01' GROUP BY 1) s USING (HOTEL_ID)\n     WHERE h.HOTEL_ID = UPPER(HOTEL_CODE)\n$$;\n\n-- HT06 is Halcyon House Manchester, under refurbishment since September\nSELECT AIHOL.AGENTS.TV_HOTEL_SNAPSHOT('HT06') AS SNAPSHOT;\n\n-- 2. The agent: revenue questions through the semantic view, single hotels through the tool\nCREATE OR REPLACE AGENT AIHOL.AGENTS.TV_REVENUE_ASSISTANT\n  COMMENT = 'Agentic HOL - travel revenue assistant (TV-AI1)'\n  PROFILE = '{\"display_name\": \"Revenue Assistant\", \"color\": \"teal\"}'\n  FROM SPECIFICATION\n  $$\n  models:\n    orchestration: auto\n  instructions:\n    response: >\n      You help Halcyon Hotels Group's revenue managers and general managers. Be brief, give money in\n      pounds and occupancy and cancellation rates as percentages, and say which hotel, city or month a figure is for.\n    orchestration: >\n      For occupancy, ADR, RevPAR, room revenue, rooms sold, bookings or cancellation rates by hotel, brand, city,\n      country, month, channel, rate plan or room type, use HotelRevenue.\n      If the user gives a hotel ID (HT followed by two digits), call HotelSnapshot.\n  tools:\n    - tool_spec:\n        type: cortex_analyst_text_to_sql\n        name: HotelRevenue\n        description: Halcyon hotel performance June to November 2026 (occupancy, ADR, RevPAR, room revenue, rooms sold) and bookings (count, cancellation rate) by hotel, brand, city, country, month, channel, rate plan and room type.\n    - tool_spec:\n        type: generic\n        name: HotelSnapshot\n        description: Returns one hotel by ID with its November occupancy, ADR, RevPAR and cancellation rate, and its guest survey score and top complaint since September.\n        input_schema:\n          type: object\n          properties:\n            hotel_code:\n              type: string\n              description: The hotel ID, e.g. HT06\n          required: [hotel_code]\n  tool_resources:\n    HotelRevenue:\n      semantic_view: AIHOL.ANALYTICS.TV_REVENUE_SV\n      execution_environment:\n        type: warehouse\n        warehouse: AIHOL_WH\n    HotelSnapshot:\n      type: function\n      identifier: AIHOL.AGENTS.TV_HOTEL_SNAPSHOT\n      execution_environment:\n        type: warehouse\n        warehouse: AIHOL_WH\n  $$;\n"
+  },
+  {
+   "code": "TV-GOV1",
+   "title": "Protect guest data, respect consent",
+   "persona": "Governance",
+   "minutes": 25,
+   "prerequisites": "TV-C0",
+   "optional": "",
+   "question": "Can analysts and the loyalty team work with guest data without seeing personal details, and can marketing only ever reach guests who said yes?",
+   "build": [
+    "Table `GOVERNANCE.TV_GUESTS`: your governed copy of the guests",
+    "Masking policies `GOVERNANCE.TV_MASK_CONTACT` (email, phone, address) and `GOVERNANCE.TV_MASK_DOB` (birthday to year)",
+    "Row access policy `GOVERNANCE.TV_CONSENTED_ONLY`: only consenting guests are visible outside the admin role"
+   ],
+   "steps": [
+    {
+     "title": "Take a governed copy",
+     "body": "",
+     "where": "",
+     "prompt": "Create the table AIHOL.GOVERNANCE.TV_GUESTS as a copy of AIHOL.TRAVEL.TV_GUESTS, and tell me which columns hold personal data.",
+     "sql": "",
+     "expect": "30,000 rows; FIRST_NAME, LAST_NAME, EMAIL, PHONE, ADDRESS, CITY, POSTCODE and DATE_OF_BIRTH flagged as personal data",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Mask personal details",
+     "body": "**Tip:** masking the birthday to the year keeps age bands useful for loyalty analysis without exposing the date.",
+     "where": "",
+     "prompt": "Create the masking policy AIHOL.GOVERNANCE.TV_MASK_CONTACT for strings that shows the value only when the role AIHOL_ADMIN is in the session and '*** masked ***' otherwise, and apply it to EMAIL, PHONE and ADDRESS on AIHOL.GOVERNANCE.TV_GUESTS. Then create the masking policy AIHOL.GOVERNANCE.TV_MASK_DOB for dates that shows the full date to AIHOL_ADMIN and only 1 January of the birth year to anyone else, and apply it to DATE_OF_BIRTH.",
+     "sql": "",
+     "expect": "both policies created and set on four columns",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Only reach guests who said yes",
+     "body": "**Important:** the policies travel with the table: Analyst, agents and dashboards built on it inherit them.",
+     "where": "",
+     "prompt": "Create the row access policy AIHOL.GOVERNANCE.TV_CONSENTED_ONLY on a BOOLEAN that lets AIHOL_ADMIN see every row and any other role only rows where it's TRUE, and add it to AIHOL.GOVERNANCE.TV_GUESTS on MARKETING_CONSENT. Then, with secondary roles off, switch to the role AIHOL_RESTRICTED, count the rows and the Gold or Platinum guests, and show 5 guests with LOYALTY_TIER, EMAIL, PHONE and DATE_OF_BIRTH.",
+     "sql": "",
+     "expect": "as AIHOL_RESTRICTED, 18,621 consenting guests (62%), 3,666 of them Gold or Platinum, every email and phone masked and birthdays shown as 1 January",
+     "checkId": "tv_gov1_policies",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "vignette",
+   "industry": "tv",
+   "track": "Governance",
+   "sqlPath": "industries/tv/modules/tv-gov1_protect_guests/tv-gov1.sql",
+   "sql": "-- TV-GOV1 answer key: a governed copy of the guests table with personal data masked by role,\n-- and marketing limited to guests who consented\nCREATE OR REPLACE TABLE AIHOL.GOVERNANCE.TV_GUESTS AS SELECT * FROM AIHOL.TRAVEL.TV_GUESTS;\n\nCREATE OR REPLACE MASKING POLICY AIHOL.GOVERNANCE.TV_MASK_CONTACT AS (val STRING) RETURNS STRING ->\n    CASE WHEN IS_ROLE_IN_SESSION('AIHOL_ADMIN') THEN val ELSE '*** masked ***' END;\nALTER TABLE AIHOL.GOVERNANCE.TV_GUESTS MODIFY\n    COLUMN EMAIL SET MASKING POLICY AIHOL.GOVERNANCE.TV_MASK_CONTACT,\n    COLUMN PHONE SET MASKING POLICY AIHOL.GOVERNANCE.TV_MASK_CONTACT,\n    COLUMN ADDRESS SET MASKING POLICY AIHOL.GOVERNANCE.TV_MASK_CONTACT;\n\n-- analysts keep the age band, not the birthday\nCREATE OR REPLACE MASKING POLICY AIHOL.GOVERNANCE.TV_MASK_DOB AS (val DATE) RETURNS DATE ->\n    CASE WHEN IS_ROLE_IN_SESSION('AIHOL_ADMIN') THEN val ELSE DATE_TRUNC('year', val) END;\nALTER TABLE AIHOL.GOVERNANCE.TV_GUESTS MODIFY COLUMN DATE_OF_BIRTH SET MASKING POLICY AIHOL.GOVERNANCE.TV_MASK_DOB;\n\n-- marketing only sees guests who said yes\nCREATE OR REPLACE ROW ACCESS POLICY AIHOL.GOVERNANCE.TV_CONSENTED_ONLY AS (consent BOOLEAN) RETURNS BOOLEAN ->\n    IS_ROLE_IN_SESSION('AIHOL_ADMIN') OR consent;\nALTER TABLE AIHOL.GOVERNANCE.TV_GUESTS ADD ROW ACCESS POLICY AIHOL.GOVERNANCE.TV_CONSENTED_ONLY ON (MARKETING_CONSENT);\n\n-- what the restricted role sees\nUSE SECONDARY ROLES NONE;\nUSE ROLE AIHOL_RESTRICTED;\nSELECT COUNT(*) AS VISIBLE_GUESTS, COUNT_IF(LOYALTY_TIER IN ('Gold', 'Platinum')) AS GOLD_OR_PLATINUM FROM AIHOL.GOVERNANCE.TV_GUESTS;\nSELECT GUEST_ID, LOYALTY_TIER, EMAIL, PHONE, DATE_OF_BIRTH, MARKETING_CONSENT FROM AIHOL.GOVERNANCE.TV_GUESTS LIMIT 5;\n"
+  }
+ ],
+ "catchups": [
+  {
+   "name": "tv revenue sv",
+   "industry": "tv",
+   "sqlPath": "industries/tv/catchup/tv_revenue_sv.sql",
+   "sql": "-- =====================================================\n-- TRAVEL PACK - CATCH-UP SCRIPT\n-- REVENUE SEMANTIC VIEW (what TV-RM1 builds)\n-- Run by the Fast-forward button when an attendee skipped TV-RM1 and needs TV_REVENUE_SV (TV-AI1).\n-- Safe to re-run. Keep in step with modules/tv-rm1_revenue_pulse/tv-rm1.sql.\n-- =====================================================\nUSE ROLE {{ LAB_ROLE }};\nUSE SECONDARY ROLES NONE;   -- see exactly what an attendee sees\nUSE WAREHOUSE AIHOL_WH;\nUSE SCHEMA {{ LAB_DB }}.ANALYTICS;\n\nCALL AIHOL.LAB.CATCHUP_STEP(1, 1, 'Building the hotel revenue semantic view: occupancy, ADR and RevPAR');\nCREATE OR REPLACE SEMANTIC VIEW {{ LAB_DB }}.ANALYTICS.TV_REVENUE_SV\n  TABLES (\n    nights AS AIHOL.TRAVEL.TV_HOTEL_NIGHTS PRIMARY KEY (HOTEL_ID, STAY_DATE) WITH SYNONYMS = ('hotel nights', 'room nights', 'occupancy') COMMENT = 'One row per hotel per night, June to November 2026',\n    hotels AS AIHOL.TRAVEL.TV_HOTELS PRIMARY KEY (HOTEL_ID) WITH SYNONYMS = ('hotels', 'properties') COMMENT = 'One row per Halcyon hotel',\n    bookings AS AIHOL.TRAVEL.TV_BOOKINGS PRIMARY KEY (BOOKING_ID) WITH SYNONYMS = ('reservations', 'bookings') COMMENT = 'One row per booking, arrivals June to November 2026'\n  )\n  RELATIONSHIPS (\n    night_hotel AS nights (HOTEL_ID) REFERENCES hotels,\n    booking_hotel AS bookings (HOTEL_ID) REFERENCES hotels\n  )\n  FACTS (\n    nights.rooms_available AS ROOMS_AVAILABLE,\n    bookings.lead_days AS LEAD_DAYS\n  )\n  DIMENSIONS (\n    hotels.hotel_id AS HOTEL_ID, hotels.hotel_name AS HOTEL_NAME, hotels.brand AS BRAND,\n    hotels.city AS CITY, hotels.country AS COUNTRY,\n    nights.stay_date AS STAY_DATE WITH SYNONYMS = ('night', 'date'),\n    nights.stay_month AS DATE_TRUNC('month', STAY_DATE) WITH SYNONYMS = ('month'),\n    bookings.channel AS CHANNEL WITH SYNONYMS = ('booking channel', 'source'),\n    bookings.rate_plan AS RATE_PLAN WITH SYNONYMS = ('rate', 'rate code'),\n    bookings.room_type AS ROOM_TYPE, bookings.status AS STATUS,\n    bookings.arrival_month AS DATE_TRUNC('month', ARRIVAL_DATE)\n  )\n  METRICS (\n    nights.occupancy_pct AS ROUND(SUM(ROOMS_SOLD) / NULLIF(SUM(ROOMS_AVAILABLE), 0) * 100, 1) WITH SYNONYMS = ('occupancy', 'occupancy rate') COMMENT = 'Rooms sold over rooms available, per cent',\n    nights.adr_gbp AS ROUND(SUM(ROOM_REVENUE_GBP) / NULLIF(SUM(ROOMS_SOLD), 0), 2) WITH SYNONYMS = ('ADR', 'average daily rate', 'average room rate') COMMENT = 'Room revenue per room sold, GBP',\n    nights.revpar_gbp AS ROUND(SUM(ROOM_REVENUE_GBP) / NULLIF(SUM(ROOMS_AVAILABLE), 0), 2) WITH SYNONYMS = ('RevPAR', 'revenue per available room') COMMENT = 'Room revenue per room available, GBP',\n    nights.total_room_revenue_gbp AS SUM(ROOM_REVENUE_GBP) WITH SYNONYMS = ('room revenue', 'rooms revenue'),\n    nights.total_rooms_sold AS SUM(ROOMS_SOLD) WITH SYNONYMS = ('room nights sold'),\n    bookings.booking_count AS COUNT(BOOKING_ID) WITH SYNONYMS = ('number of bookings'),\n    bookings.cancellation_rate_pct AS ROUND(AVG(IFF(IS_CANCELLED, 1, 0)) * 100, 1) WITH SYNONYMS = ('cancellation rate', 'cancellations')\n  )\n  COMMENT = 'Halcyon revenue: one definition of occupancy, ADR, RevPAR and cancellations (TV-RM1)';\n",
+   "id": "tv_revenue_sv",
+   "label": "Hotel revenue semantic view",
+   "detail": "TV_REVENUE_SV, the semantic view TV-RM1 builds (a few seconds)",
+   "modules": [
+    "TV-RM1"
+   ]
+  }
+ ],
+ "checks": {
+  "TV-RM1": [
+   {
+    "id": "tv_rm1_semantic_view",
+    "label": "Semantic view TV_REVENUE_SV answers RevPAR by city",
+    "sql": "SELECT COUNT(*) = 18 AND MAX(REVPAR_GBP) > 0 AS OK, COUNT(*) || ' cities returned' AS DETAIL FROM SEMANTIC_VIEW(\n              AIHOL.ANALYTICS.TV_REVENUE_SV DIMENSIONS hotels.city METRICS nights.revpar_gbp)",
+    "hint": "Keep the logical names from the prompt: table hotels with dimension city, table nights with metric revpar_gbp."
+   }
+  ],
+  "TV-DS1": [
+   {
+    "id": "tv_ds1_features",
+    "label": "Booking features built, with cancellations labelled",
+    "sql": "SELECT COUNT(*) >= 160000 AND COUNT_IF(IS_CANCELLED) BETWEEN 15000 AND 30000 AS OK,\n              COUNT(*) || ' bookings, ' || COUNT_IF(IS_CANCELLED) || ' cancelled' AS DETAIL\n            FROM AIHOL.ML.TV_BOOKING_FEATURES",
+    "hint": "Paste the features prompt; one row per BOOKING_ID with IS_CANCELLED from AIHOL.TRAVEL.TV_BOOKINGS."
+   },
+   {
+    "id": "tv_ds1_scored",
+    "label": "Every November arrival has a cancellation probability",
+    "sql": "SELECT COUNT(*) >= 20000 AND COUNT(CANCEL_PROBABILITY) = COUNT(*) AS OK, COUNT(*) || ' November bookings scored' AS DETAIL\n            FROM AIHOL.ML.TV_CANCELLATION_SCORES",
+    "hint": "Train TV_CANCELLATION_MODEL on arrivals before 1 November 2026, then paste the scoring prompt."
+   }
+  ],
+  "TV-GX1": [
+   {
+    "id": "tv_gx1_insights",
+    "label": "Every review read in TV_REVIEW_INSIGHTS",
+    "sql": "SELECT COUNT(*) >= 400 AND COUNT(TOPIC) >= 400 AND COUNT_IF(WANTS_COMPENSATION) > 0 AS OK,\n              COUNT(*) || ' reviews, ' || COUNT(DISTINCT TOPIC) || ' topics, ' || COUNT_IF(WANTS_COMPENSATION) || ' asking for compensation' AS DETAIL\n            FROM AIHOL.ANALYTICS.TV_REVIEW_INSIGHTS",
+    "hint": "Paste the reviews prompt: the table needs SENTIMENT, TOPIC and WANTS_COMPENSATION for all 400 reviews."
+   },
+   {
+    "id": "tv_gx1_recovery",
+    "label": "Service recovery list with a drafted reply for each guest",
+    "sql": "SELECT COUNT(*) > 0 AND COUNT(DRAFT_REPLY) = COUNT(*) AND COUNT_IF(LOYALTY_TIER NOT IN ('Gold', 'Platinum')) = 0 AS OK,\n              COUNT(*) || ' Gold and Platinum guests to recover' AS DETAIL\n            FROM AIHOL.ANALYTICS.TV_SERVICE_RECOVERY",
+    "hint": "Paste the service recovery prompt: negative reviews asking for compensation, Gold or Platinum guests only, with DRAFT_REPLY."
+   },
+   {
+    "id": "tv_gx1_folios",
+    "label": "Guest folio PDFs read into TV_FOLIO_FIELDS",
+    "sql": "SELECT COUNT(*) >= 100 AS OK, COUNT(*) || ' folios read' AS DETAIL FROM AIHOL.ANALYTICS.TV_FOLIO_FIELDS",
+    "hint": "Paste the folios prompt: one row per PDF on @AIHOL.TRAVEL.TV_FOLIO_PDFS."
+   }
+  ],
+  "TV-AI1": [
+   {
+    "id": "tv_ai1_tool",
+    "label": "Function TV_HOTEL_SNAPSHOT returns a hotel",
+    "sql": "SELECT AIHOL.AGENTS.TV_HOTEL_SNAPSHOT('HT06'):hotel_id::VARCHAR = 'HT06' AS OK,\n              COALESCE(AIHOL.AGENTS.TV_HOTEL_SNAPSHOT('HT06'):hotel_name::VARCHAR, 'no hotel returned') AS DETAIL",
+    "hint": "Paste the function prompt; name the argument HOTEL_CODE so it doesn't clash with the HOTEL_ID column."
+   },
+   {
+    "id": "tv_ai1_agent",
+    "label": "Agent TV_REVENUE_ASSISTANT created",
+    "sql": "SHOW AGENTS LIKE 'TV_REVENUE_ASSISTANT' IN SCHEMA AIHOL.AGENTS ->> SELECT COUNT(*) > 0 AS OK, IFF(COUNT(*) > 0, 'TV_REVENUE_ASSISTANT found', 'TV_REVENUE_ASSISTANT not found') AS DETAIL FROM $1",
+    "hint": "Finish TV-RM1 (the semantic view) or press Fast-forward, then paste the agent prompt."
+   }
+  ],
+  "TV-GOV1": [
+   {
+    "id": "tv_gov1_policies",
+    "label": "Masking and row access policies protect TV_GUESTS",
+    "sql": "SELECT COUNT_IF(POLICY_KIND = 'MASKING_POLICY') >= 4 AND COUNT_IF(POLICY_KIND = 'ROW_ACCESS_POLICY') > 0 AS OK,\n              COALESCE(LISTAGG(DISTINCT POLICY_NAME, ', '), 'no policies') AS DETAIL\n            FROM TABLE(AIHOL.INFORMATION_SCHEMA.POLICY_REFERENCES(REF_ENTITY_NAME => 'AIHOL.GOVERNANCE.TV_GUESTS', REF_ENTITY_DOMAIN => 'TABLE'))",
+    "hint": "Paste the masking prompt (email, phone, address and date of birth) and the consent prompt."
+   }
+  ]
+ },
+ "prereqs": {
+  "TV-AI1": [
+   {
+    "id": "tv_ai1_needs_sv",
+    "label": "TV-RM1's semantic view TV_REVENUE_SV exists",
+    "sql": "SHOW SEMANTIC VIEWS LIKE 'TV_REVENUE_SV' IN SCHEMA AIHOL.ANALYTICS ->> SELECT COUNT(*) > 0 AS OK, IFF(COUNT(*) > 0, 'TV_REVENUE_SV found', 'TV_REVENUE_SV not found') AS DETAIL FROM $1",
+    "hint": "Finish TV-RM1 first, or press Fast-forward to build it."
+   }
+  ]
+ },
+ "useCases": [
+  {
+   "id": "tv-protect-room-revenue",
+   "title": "Protect room revenue from cancellations",
+   "business": "Hotels",
+   "question": "Where are our rooms worth most, and which bookings on the books are about to cancel?",
+   "outcome": "One definition of occupancy, ADR and RevPAR for every hotel, and a cancellation probability for every booking that singles out long-lead OTA flexible bookings.",
+   "roles": [
+    "Revenue Manager",
+    "Data Scientist"
+   ],
+   "steps": [
+    {
+     "code": "TV-C0",
+     "why": "See hotels, nights, bookings and guests together."
+    },
+    {
+     "code": "TV-RM1",
+     "why": "Define occupancy, ADR and RevPAR once and find the peaks."
+    },
+    {
+     "code": "TV-DS1",
+     "why": "Train a cancellation model and score the bookings still to arrive."
+    }
+   ],
+   "demo": {
+    "stop": "risky-mix"
+   },
+   "addedOn": "2026-12-07",
+   "industry": "tv"
+  },
+  {
+   "id": "tv-service-recovery",
+   "title": "Win back unhappy loyal guests the same day",
+   "business": "Loyalty and guest",
+   "question": "What are guests unhappy about, which hotel has a problem, and which loyal guests do we contact, legally, today?",
+   "outcome": "Every review scored for sentiment, topic and compensation with AI SQL, a recovery list of Gold and Platinum guests with drafted replies, and contact limited to guests who consented.",
+   "roles": [
+    "Guest Experience",
+    "Governance"
+   ],
+   "steps": [
+    {
+     "code": "TV-C0",
+     "why": "See reviews beside the stays and guests they belong to."
+    },
+    {
+     "code": "TV-GX1",
+     "why": "Read every review and folio with AI SQL and draft recovery replies."
+    },
+    {
+     "code": "TV-GOV1",
+     "why": "Mask guest personal data and respect marketing consent."
+    }
+   ],
+   "demo": {
+    "stop": "recovery-list"
+   },
+   "addedOn": "2026-12-07",
+   "industry": "tv"
+  },
+  {
+   "id": "tv-revenue-assistant",
+   "title": "Give every general manager a revenue assistant",
+   "business": "Every business",
+   "question": "Can a general manager ask how their hotel is trading without waiting for the revenue team?",
+   "outcome": "An agent that answers occupancy, ADR and RevPAR questions from the semantic view and reports on any hotel with a snapshot tool.",
+   "roles": [
+    "Revenue Manager",
+    "AI Builder"
+   ],
+   "steps": [
+    {
+     "code": "TV-C0",
+     "why": "Understand the hotels and their nightly numbers."
+    },
+    {
+     "code": "TV-RM1",
+     "why": "Define the revenue numbers once in a semantic view."
+    },
+    {
+     "code": "TV-AI1",
+     "why": "Build an agent on the semantic view with a hotel snapshot tool."
+    }
+   ],
+   "addedOn": "2026-12-07",
+   "industry": "tv"
+  }
+ ],
+ "architecture": {
+  "lanes": [
+   {
+    "lane": "Sources",
+    "icon": "Download",
+    "summary": "Generated at install, never shipped as files",
+    "items": [
+     {
+      "name": "Hotels and nights",
+      "detail": "24 hotels, 4,392 hotel nights of occupancy and revenue",
+      "modules": [
+       "TV-C0",
+       "TV-RM1"
+      ]
+     },
+     {
+      "name": "Bookings and guests",
+      "detail": "167,708 bookings, 30,000 synthetic loyalty guests, spend",
+      "modules": [
+       "TV-C0",
+       "TV-DS1"
+      ]
+     },
+     {
+      "name": "Reviews and folios",
+      "detail": "AI-written reviews, surveys, folio PDFs",
+      "modules": [
+       "TV-GX1"
+      ]
+     }
+    ]
+   },
+   {
+    "lane": "Understand",
+    "icon": "Sparkles",
+    "summary": "Signals in bookings and guest voice",
+    "items": [
+     {
+      "name": "Cancellation scores",
+      "detail": "a model scores every booking's chance of cancelling",
+      "modules": [
+       "TV-DS1"
+      ]
+     },
+     {
+      "name": "Review insights",
+      "detail": "sentiment, topic and compensation requests per review",
+      "modules": [
+       "TV-GX1"
+      ]
+     }
+    ]
+   },
+   {
+    "lane": "Serve",
+    "icon": "BarChart3",
+    "summary": "One definition, one list",
+    "items": [
+     {
+      "name": "Revenue semantic view",
+      "detail": "occupancy, ADR, RevPAR and cancellations",
+      "modules": [
+       "TV-RM1"
+      ]
+     },
+     {
+      "name": "Service recovery list",
+      "detail": "unhappy loyal guests with a drafted reply",
+      "modules": [
+       "TV-GX1"
+      ]
+     }
+    ]
+   },
+   {
+    "lane": "Act",
+    "icon": "Bot",
+    "summary": "Answers for revenue and hotel teams",
+    "items": [
+     {
+      "name": "Revenue assistant agent",
+      "detail": "revenue questions and hotel snapshots in plain English",
+      "modules": [
+       "TV-AI1"
+      ]
+     }
+    ]
+   }
+  ],
+  "governance": {
+   "name": "Guest data protected by role",
+   "icon": "ShieldCheck",
+   "detail": "contact details and birthdays masked, consent respected for marketing",
+   "modules": [
+    "TV-GOV1"
+   ]
+  },
+  "intro": "Halcyon Hotels Group's hotels, bookings, guests and reviews are generated in the account at install, then every persona works from one governed copy: revenue managers, data scientists, guest experience, AI builders and governance.",
+  "points": [
+   {
+    "title": "Rooms, bookings and guests in one place",
+    "body": "Nightly occupancy joins to bookings and to the loyalty member who made them, so a cancellation is linked to the channel, the rate and the guest."
+   },
+   {
+    "title": "One definition of RevPAR",
+    "body": "The semantic view defines occupancy, ADR and RevPAR once for Analyst, agents and dashboards, so every hotel reports the same numbers."
+   },
+   {
+    "title": "See the cancellation before it happens",
+    "body": "A model trained in SQL on earlier arrivals picks out the long-lead OTA flexible bookings that cancel half the time."
+   },
+   {
+    "title": "Reviews and folios are just more data",
+    "body": "Reviews, complaint emails and folio PDFs sit beside the tables and are read with AI SQL, so service recovery starts the same day."
+   },
+   {
+    "title": "Guest data is protected where it lives",
+    "body": "Contact details and birthdays are masked by role, and marketing only sees guests who consented."
+   }
+  ]
+ },
+ "pathways": {
+  "Revenue Manager": {
+   "blurb": "Give every hotel one definition of occupancy, ADR and RevPAR, and see where and when rooms are worth most.",
+   "modules": [
+    "TV-C0",
+    "TV-RM1"
+   ]
+  },
+  "Data Scientist": {
+   "blurb": "Find the bookings about to cancel, and show the long-lead OTA flexible mix that gives them away.",
+   "modules": [
+    "TV-C0",
+    "TV-DS1"
+   ]
+  },
+  "Guest Experience": {
+   "blurb": "Read every review for sentiment, topic and compensation, find the hotel with a problem and win back loyal guests.",
+   "modules": [
+    "TV-C0",
+    "TV-GX1"
+   ]
+  },
+  "AI Builder": {
+   "blurb": "Build a revenue assistant that answers trading questions and reports on any hotel, on the same governed data.",
+   "modules": [
+    "TV-C0",
+    "TV-RM1",
+    "TV-AI1"
+   ]
+  },
+  "Governance": {
+   "blurb": "Let analysts work with guest data without seeing personal details, and prove marketing only reaches guests who consented.",
+   "modules": [
+    "TV-C0",
+    "TV-GOV1"
+   ]
+  }
+ }
+}

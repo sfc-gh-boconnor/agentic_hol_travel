@@ -1,0 +1,156 @@
+{
+  "users": [
+    {
+      "name": "Revenue managers",
+      "detail": "occupancy, ADR and RevPAR"
+    },
+    {
+      "name": "Guest experience",
+      "detail": "reviews and service recovery"
+    },
+    {
+      "name": "Data scientists",
+      "detail": "bookings about to cancel"
+    },
+    {
+      "name": "Governance",
+      "detail": "guest data and consent"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hotels and nights",
+      "detail": "rooms, nightly occupancy, rates",
+      "modules": [
+        "TV-C0",
+        "TV-RM1"
+      ]
+    },
+    {
+      "name": "Bookings and guests",
+      "detail": "channels, rate plans, loyalty",
+      "modules": [
+        "TV-C0",
+        "TV-DS1"
+      ]
+    },
+    {
+      "name": "Reviews and folios",
+      "detail": "reviews, complaint emails, spend",
+      "modules": [
+        "TV-GX1"
+      ]
+    }
+  ],
+  "layers": {
+    "experience": [
+      {
+        "name": "Revenue assistant agent",
+        "detail": "answers about each hotel's performance",
+        "modules": [
+          "TV-AI1"
+        ]
+      },
+      {
+        "name": "Snowsight and Cortex Code",
+        "detail": "SQL and notebooks",
+        "modules": [
+          "TV-C0",
+          "TV-DS1"
+        ]
+      }
+    ],
+    "intelligence": [
+      {
+        "name": "Revenue semantic view",
+        "detail": "one definition of occupancy, ADR and RevPAR",
+        "modules": [
+          "TV-RM1"
+        ]
+      },
+      {
+        "name": "Cortex AI SQL",
+        "detail": "sentiment, topic and compensation requests",
+        "modules": [
+          "TV-GX1"
+        ]
+      },
+      {
+        "name": "Cancellation model",
+        "detail": "bookings likely to cancel",
+        "modules": [
+          "TV-DS1"
+        ]
+      }
+    ],
+    "compute": [
+      {
+        "name": "Virtual warehouses",
+        "detail": "AIHOL_WH for SQL and AI functions",
+        "modules": [
+          "TV-GX1"
+        ]
+      },
+      {
+        "name": "Notebook compute",
+        "detail": "Python feature engineering and training",
+        "modules": [
+          "TV-DS1"
+        ]
+      }
+    ],
+    "storage": [
+      {
+        "name": "Hotel tables",
+        "detail": "hotels, guests, bookings, nights, spend",
+        "modules": [
+          "TV-C0"
+        ]
+      },
+      {
+        "name": "Reviews and emails",
+        "detail": "guest text in the account",
+        "modules": [
+          "TV-GX1"
+        ]
+      },
+      {
+        "name": "Analytics outputs",
+        "detail": "review insights and service recovery list",
+        "modules": [
+          "TV-GX1"
+        ]
+      }
+    ]
+  },
+  "governance": [
+    {
+      "name": "Mask guest contacts",
+      "detail": "email, phone and address by role",
+      "modules": [
+        "TV-GOV1"
+      ]
+    },
+    {
+      "name": "Respect consent",
+      "detail": "offers only for guests who opted in",
+      "modules": [
+        "TV-GOV1"
+      ]
+    }
+  ],
+  "ecosystem": [
+    {
+      "name": "BI and AI tools",
+      "detail": "connect with the same roles and policies"
+    },
+    {
+      "name": "Other engines",
+      "detail": "Spark, Trino and others read the same tables"
+    },
+    {
+      "name": "Partners and travel sellers",
+      "detail": "governed sharing without copying"
+    }
+  ]
+}

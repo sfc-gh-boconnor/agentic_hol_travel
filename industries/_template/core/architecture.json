@@ -1,0 +1,11 @@
+{
+  "lanes": [
+    { "lane": "Sources", "icon": "Download", "summary": "Generated at install, never shipped as files", "items": [
+      { "name": "Customers", "detail": "synthetic, seeded", "modules": ["XX-DA1"] }
+    ] },
+    { "lane": "Understand", "icon": "Sparkles", "summary": "Answers in plain English", "items": [
+      { "name": "AI SQL", "detail": "ranked and explained", "modules": ["XX-DA1"] }
+    ] }
+  ],
+  "governance": { "name": "Governed by default", "icon": "ShieldCheck", "detail": "roles and masking on personal data", "modules": [] }
+}

@@ -1,0 +1,112 @@
+---
+name: banking-hol-event
+description: "Create, check, fix and end a DataOps.live event for the Payments Operations hands-on lab (Lab Companion + agentic-hol-platform Workspace). Use when the HOL team needs a new lab event, wants to know if attendee accounts are ready, or needs to re-run or decommission an event. Triggers: create HOL event, new payments lab event, set up DataOps event, event accounts ready, decommission event, end event."
+---
+
+# Payments HOL: DataOps event
+
+Creates a DataOps.live event that provisions attendee accounts with the full lab: Iceberg sources, HOL roles, dbt project, **Lab Companion** app and the **agentic-hol-platform** Workspace. Every action goes through `dataops-integration/hol_event.py` (stdlib Python), which wraps the DataOps admin API with the settings tested on the reference events.
+
+## How the event works (read once)
+
+- **Configure project:** the project in `HOL_DATAOPS_PROJECT` (DataOps GitLab). It holds no account setup of its own: each account's pipeline is three jobs, *Initialise Pipeline*, *Download Repo* (clones `REMOTE_REPO_URL`, the public pack https://github.com/sfc-gh-boconnor/agentic_hol_platform, default branch `main`), then *Configure Attendee Account*. Configure runs `deploy_banking_hol.sh`, a thin wrapper that opens a snow connection with the runner's key pair and runs this repo's `dataops-integration/configure_event_account.sh`. So every change to account setup goes in this repo, and is live for every account configured or rerun after it reaches the public pack's `main`. That script does:
+  1. the bare account: event warehouse, attendee role and its grants, event database (`IF NOT EXISTS`, so reruns keep the Workspace);
+  2. the attendee login `USER`, the MFA policy and bypass task, Cortex settings;
+  3. `setup/provision_account.sh`: about a minute of setup SQL, then the lab setup started as a background task (`LAB.PROVISION_LAB`), with the Lab Companion built inside Snowflake alongside it (`LAB.DEPLOY_LAB_COMPANION`, on `AIHOL_SETUP_WH`);
+  4. the attendee grants, lab mode, `LAB_COMPANION_URL` and password export, the event's instructions page and the agentic-hol-platform Workspace.
+- **Which repo an event installs:** `dataops/event/event_repos.txt` in the DataOps project maps event slug to repo (written by `create --repo` or `set-repo <slug> <url>`); events not listed use `REMOTE_REPO_URL`. The Workspace comes from the same repo. Team copies don't get pack fixes until they pull them.
+- **Instructor access (key pair per event):** every email in the event's **Instructors** field that has a public key at `dataops-integration/instructor_keys/<slug>/<email>.pub` gets a service user `HOL_INSTRUCTOR_<NAME>` with `ACCOUNTADMIN` in every account, on each Configure run. Instructors removed from the event lose theirs on the next run. Steps:
+  1. The instructor runs the `hol-instructor-key` skill in the event's repo, or `python3 dataops-integration/hol_event.py keygen <slug> <email>`: the private key goes to `~/pems/<slug>/<email>.pem` (mode 600) and must never be committed, sent or pasted; the public key is written into the repo.
+  2. Commit the `.pub`, publish to the public pack, add the email as an instructor on the event, then `hol_event.py rerun <slug>` (or wait for the next Configure).
+  3. Connect: snow connection with `authenticator = SNOWFLAKE_JWT`, user `HOL_INSTRUCTOR_<NAME>`, `private_key_file = ~/pems/<slug>/<email>.pem`.
+  Needs `HOL_EVENT_ADMIN_TOKEN_B64` (it reads the Instructors field from the event API); without it the step is skipped.
+- **Service user:** DataOps creates `EMERGENCY_SERVICE_USER` itself, with the public key matching the local `~/pems/EMERGENCY_SERVICE_USER.pem`; the pipeline gets the private key at run time (`DATAOPS_SNOWFLAKE_KEY_PAIR`). The DataOps SQL template's `CREATE USER IF NOT EXISTS` for it is a no-op. Never set `DATAOPS_DEBUG=1` without deleting those pipelines afterwards: it prints secrets.
+- **`ready` doesn't mean the lab data has loaded.** The background task graph loads it inside the account (about 4 minutes), then builds the executive demo and the DS1/DS4 reference models side by side (about 10 minutes more). The app shows **Setting up your lab** until the lab data is in, then a *Still building in the background* bar until the demo and models are done; progress is in `SELECT * FROM AIHOL.LAB.SETUP_STATUS` (or `SETUP_SUMMARY`). Restart a failed setup with `EXECUTE TASK AIHOL.LAB.PROVISION_LAB`.
+- **Instructions page** (`go.dataops.live/<slug>/instructions`) comes from `dataops-integration/event_instructions.md`. It is stored **per event**: `create` applies it, and every Configure run re-applies it if it differs (masked project variable `HOL_EVENT_ADMIN_TOKEN_B64`, a base64-encoded DataOps token). So edit the file and push, not the page in the DataOps UI. It shows the login and two buttons, **Open Lab Companion** and **Open Snowflake**, and only reads variables from the *Configure Attendee Account* job, captured when an account is **allocated** to an attendee.
+- There is **no Open Instructions box**, because the project has no Build Homepage job. Don't add that job back.
+- A brand-new account takes about **20-25 minutes** to reach `ready`: about 6 creating the account, then Configure, where the first app build waits about 8 minutes for Snowflake's build compute. A rerun takes about 5 minutes.
+- **Adding accounts:** `PATCH .../event_management/<slug>` with `{"pool_size": n}`. Decommissioned accounts still count towards the pool, so add the number you want to the current pool size.
+- **Attendee login (`USER`):** `configure_event_account.sh` creates it (`IF NOT EXISTS`) and sets a new random 20-character password on **every** Configure run, exported as `SNOWFLAKE_PASSWORD` to the instructions page and never written to the log. No password is stored in either repo. A rerun changes the password; only attendees allocated after the rerun see the new one on their page.
+  - **MFA:** the script sets the account policy `POLICY_DB.POLICIES.EVENT_AUTHENTICATION_POLICY` (`MFA_ENROLLMENT = OPTIONAL`) and a daily task `MFA_USERS_BYPASS` that gives every person user 24 hours' MFA bypass. If a sign-in "fails" with the right password, check `SNOWFLAKE.ACCOUNT_USAGE.LOGIN_HISTORY` for `USER`: `SECOND_FACTOR_AUTHENTICATION_REQUIRED` means MFA, not the password.
+  - **Never set a one-time password (`MUST_CHANGE_PASSWORD = TRUE`) on `USER`.** The new password chosen at the prompt no longer matches the instructions page. For a lost `USER` login, rerun Configure for that account, or set a random password of 14 or more characters with `MUST_CHANGE_PASSWORD = FALSE`, store it in the keychain (`security add-generic-password -U -s hol-<account>-user -a USER -w`), and tell the user the instructions page is out of date for that account. Use a separate test user for first-sign-in testing.
+- **Lab mode** (DataOps project variable `HOL_LAB_MODE`, read by `configure_event_account.sh`):
+  - `SINGLE` (default): one attendee per account. Configure sets `LAB_MODE = SINGLE`, so the Lab Companion never asks.
+  - `MULTI`: one account for a room or a hackathon (pool 1, or one per team). Configure grants `AIHOL_ADMIN` to `USER`, which makes the event login the facilitator. On first sign-in the Lab Companion asks how the lab runs and they upload the attendee CSV there (`setup/17_multi_user.sql`). Attendees then sign in to Snowsight with their own user names and one-time passwords, not through DataOps. That login is now an admin, so tell the facilitator not to share its password. For walk-ins, the facilitator makes **Spare seats** (printed QR cards) in Facilitator > Admin and can put a QR code on the projector. Attendees sign in on their laptop and choose an authenticator app for MFA.
+    - Large rooms: the Lab Companion makes a notebook pool per 100 attendees (`AIHOL_NOTEBOOK_POOL_2`, ...) by itself. For more than about 450 attendees in one account, ask the account team to raise the account's compute pool node limit (750) before build day.
+
+## Prerequisites
+
+1. A DataOps personal access token with `api` scope, from app.dataops.live (**User settings > Access tokens**). The script reads `DATAOPS_TOKEN`, or the macOS keychain item `dataops-token`. To store it without echoing:
+   `security add-generic-password -U -s dataops-token -a "$USER" -w`
+2. Run from the repo root (the script resolves `event_instructions.md` next to itself).
+
+Check the token works before anything else: `python3 dataops-integration/hol_event.py status <event-slug>`. A 401 error means the token is missing or expired.
+
+## Workflow
+
+### 1. Gather event details
+
+Ask the user, with `ask_user_question`, for:
+- **slug**: the URL name (`go.dataops.live/<slug>`). Lowercase and hyphens. It must be new, because creating with an existing slug fails.
+- **name**: the display name.
+- **repo**: which public GitHub repo this event installs. The team running the event may have their own copy of the pack (it holds their instructor keys, see the `hol-instructor-key` skill); default is the shared pack. Passed as `--repo`, which records it in the DataOps project's `dataops/event/event_repos.txt` and checks the repo is public and has `dataops-integration/configure_event_account.sh`.
+- **instructors**: their emails go in the event's **Instructors** field; each needs a key in that repo to get access.
+- **pool**: the number of attendee accounts. Expected attendees plus about 10% spare, because a failed account can be rerun but allocations can't be moved.
+- **start / end**: UTC, or ISO with an offset.
+- Optional: **domains** (allowed attendee email domains, e.g. `examplebank.co.uk snowflake.com`), **region** (default `aws_us_west_2`), **build** time (default 24 h before start).
+- **Don't use passwordless** (`--passwordless`) for real events yet. DataOps creates the SSO user when the attendee registers (64-character hex name, default role ACCOUNTADMIN, no warehouse), seconds before their first sign-in, so the lab defaults can't be guaranteed. Setup 00's `ADOPT_SSO_ATTENDEES_TASK` fixes it within 2 minutes, which is too late. Use the default password events, where configure sets up `USER` before registration. Tested 24 Nov 2026.
+
+### 2. Dry run and confirm
+
+```bash
+python3 dataops-integration/hol_event.py create <slug> --name "<name>" --pool <n> \
+  --start <start> --end <end> [--repo <github url>] [--domains ...] [--region ...] --dry-run
+```
+
+Show the printed settings and **stop for confirmation**. Creating an event provisions Snowflake accounts, which cost money, and they can't be deleted, only decommissioned.
+
+### 3. Create
+
+Run the same command without `--dry-run`. Add `--wait` if the build time is now, so the script polls until every account is `ready`. The script approves the event too; if approval is refused, tell the user a DataOps admin must approve it.
+
+Give the user the registration link, `https://go.dataops.live/<slug>`.
+
+### 4. Check readiness before attendees register
+
+```bash
+python3 dataops-integration/hol_event.py status <slug>
+```
+
+Every account should be `ready` with a `LAB_COMPANION_URL`. Don't open registration until they are: an attendee allocated to an unfinished account gets an instructions page with an empty Lab Companion link, and that never refreshes.
+
+If an account is in `error`:
+1. Open its `latest_pipeline_url` (shown by `status`) and read the failed job's log. Each provisioning step line is timestamped (`==> [hh:mm:ss UTC] ...`), and the log ends with the failing step and its SQL error.
+2. Fix the cause in the lab repo: commit to `origin` and publish to the public pack (`git archive` into the `/tmp/agentic_hol_platform` clone, commit, push), because the pipeline downloads the public pack's `main`. Account setup no longer lives in the DataOps project.
+3. `python3 dataops-integration/hol_event.py rerun <slug>`
+
+### 5. On the day
+
+In each account, the facilitator can run `CALL AIHOL.LAB.WAKE_LAB();`, so the Lab Companion is warm before the start. The pipeline also stores the event times (`AIHOL.LAB.SETUP_CONFIG`), and the background setup's last step makes one session per day from them, each with a wake (20 minutes before; in a multi-user lab it also warms the notebook pools), a settle (an hour in) and a sleep (30 minutes after; suspends attendees' apps). For a MULTI event, check **Facilitator > Admin > Compute > Sessions** the day before.
+
+### 6. End the event
+
+```bash
+python3 dataops-integration/hol_event.py end <slug>          # shows what will be decommissioned
+python3 dataops-integration/hol_event.py end <slug> --yes    # decommissions (irreversible)
+```
+
+**Stop for explicit confirmation** before `--yes`. There is no delete endpoint: the script decommissions every account and moves the end and decommission dates to now. The API can return 500 even when decommissioning started. Trust the final status table.
+
+## Other commands
+
+- `instructions <slug>`: re-apply `event_instructions.md` now, instead of waiting for the next Configure run (it affects new allocations only).
+- `rerun <slug>`: re-run the configure pipeline for every live account.
+
+## Stopping points
+
+- After the dry run in step 2: before creating anything.
+- Before `end --yes`.
+
+## Output
+
+The event slug and registration URL, the account readiness table (each account's status and Lab Companion URL), and any accounts that need a rerun.

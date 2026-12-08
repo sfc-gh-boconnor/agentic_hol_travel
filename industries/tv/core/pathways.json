@@ -1,0 +1,22 @@
+{
+  "Revenue Manager": {
+    "blurb": "Give every hotel one definition of occupancy, ADR and RevPAR, and see where and when rooms are worth most.",
+    "modules": ["TV-C0", "TV-RM1"]
+  },
+  "Data Scientist": {
+    "blurb": "Find the bookings about to cancel, and show the long-lead OTA flexible mix that gives them away.",
+    "modules": ["TV-C0", "TV-DS1"]
+  },
+  "Guest Experience": {
+    "blurb": "Read every review for sentiment, topic and compensation, find the hotel with a problem and win back loyal guests.",
+    "modules": ["TV-C0", "TV-GX1"]
+  },
+  "AI Builder": {
+    "blurb": "Build a revenue assistant that answers trading questions and reports on any hotel, on the same governed data.",
+    "modules": ["TV-C0", "TV-RM1", "TV-AI1"]
+  },
+  "Governance": {
+    "blurb": "Let analysts work with guest data without seeing personal details, and prove marketing only reaches guests who consented.",
+    "modules": ["TV-C0", "TV-GOV1"]
+  }
+}

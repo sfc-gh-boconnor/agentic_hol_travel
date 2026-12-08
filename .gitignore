@@ -1,0 +1,42 @@
+.DS_Store
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+__pycache__/
+*.pyc
+.env
+lab-companion/node_modules/
+lab-companion/.next/
+lab-companion/output/
+lab-companion/*.tsbuildinfo
+lab-companion/.env*
+lab-companion/snowflake.log
+data/retail/parts/
+media/node_modules/
+media/.auth/
+media/.raw/
+
+# Texta is licensed to Snowflake, not redistributable: the app falls back to Lato without it
+lab-companion/public/fonts/Texta-*
+# raw clip output (published copies live in media/clips)
+media/out/
+
+# your recording account (copy config.example.json)
+media/config.json
+
+# Private keys never belong in the repo (instructor keys: only the .pub is committed)
+*.pem
+*.p8
+
+# No data in this repo: every table, text and asset is generated in the account at install.
+# tools/check_repo.py fails the build if any of these (or any file over 200 KB that isn't text) is added.
+data/
+*.csv
+*.csv.gz
+*.parquet
+*.jsonl.gz
+*.mp4
+*.mov
+*.wav
+*.mp3
+industries/*/generated/

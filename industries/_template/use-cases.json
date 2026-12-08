@@ -1,0 +1,12 @@
+[
+  {
+    "id": "xx-top-customers",
+    "title": "Know your most valuable customers",
+    "business": "Every business",
+    "question": "Which customers matter most this quarter, and why?",
+    "outcome": "A ranked customer list with the reason for each, in plain English.",
+    "roles": ["Data Analyst"],
+    "steps": [{ "code": "XX-DA1", "why": "Rank customers by value from the generated data." }],
+    "addedOn": "2026-12-07"
+  }
+]

@@ -1,0 +1,121 @@
+{
+  "title": "Snowflake AI Data Cloud",
+  "note": "One governed platform: data, compute and AI together",
+  "intro": "The same platform sits under every industry. Data lands once in open storage, elastic compute and AI work on that one copy, and Horizon governance follows the data into every answer.",
+  "layers": [
+    {
+      "id": "experience",
+      "title": "Experience",
+      "note": "Where people and agents use it",
+      "items": [
+        {
+          "name": "Agents",
+          "detail": "answer questions and take actions with governed tools"
+        },
+        {
+          "name": "Snowflake CoWork",
+          "detail": "chat, dashboards and automations for business users"
+        },
+        {
+          "name": "Apps",
+          "detail": "Streamlit and App Runtime, next to the data"
+        },
+        {
+          "name": "Snowsight and Cortex Code",
+          "detail": "SQL, notebooks and an AI coding assistant"
+        }
+      ]
+    },
+    {
+      "id": "intelligence",
+      "title": "Intelligence",
+      "note": "Business meaning and AI on the same data",
+      "items": [
+        {
+          "name": "Semantic views",
+          "detail": "one set of business definitions for people and AI"
+        },
+        {
+          "name": "Cortex AI SQL",
+          "detail": "read text, images and PDFs in plain SQL"
+        },
+        {
+          "name": "Cortex Search",
+          "detail": "find the right document or note"
+        },
+        {
+          "name": "ML and Model Registry",
+          "detail": "train, register and monitor models"
+        }
+      ]
+    },
+    {
+      "id": "compute",
+      "title": "Compute",
+      "note": "Elastic engines, one copy of the data",
+      "items": [
+        {
+          "name": "Virtual warehouses",
+          "detail": "SQL that scales up and down on demand"
+        },
+        {
+          "name": "Container compute",
+          "detail": "notebooks, ML jobs and app services"
+        },
+        {
+          "name": "Spark on Snowflake",
+          "detail": "PySpark code without a separate cluster"
+        },
+        {
+          "name": "Pipelines",
+          "detail": "dbt, dynamic tables and tasks"
+        }
+      ]
+    },
+    {
+      "id": "storage",
+      "title": "Storage",
+      "note": "Open table format, no lock-in",
+      "items": [
+        {
+          "name": "Open Iceberg tables",
+          "detail": "readable by other engines"
+        },
+        {
+          "name": "Data products",
+          "detail": "curated, documented and owned"
+        },
+        {
+          "name": "Unstructured files",
+          "detail": "documents, images and audio in stages"
+        },
+        {
+          "name": "Snowflake Postgres",
+          "detail": "operational data kept current as Iceberg"
+        }
+      ]
+    }
+  ],
+  "horizon": {
+    "title": "Snowflake Horizon Catalog",
+    "note": "Governance applied once, enforced in every layer above, including AI answers",
+    "items": [
+      {
+        "name": "Access",
+        "detail": "roles decide who sees what"
+      },
+      {
+        "name": "Protect",
+        "detail": "masking, row access and tags on sensitive data"
+      },
+      {
+        "name": "Trust",
+        "detail": "lineage, access history and AI traces"
+      },
+      {
+        "name": "Share",
+        "detail": "governed sharing without copying"
+      }
+    ]
+  }
+}

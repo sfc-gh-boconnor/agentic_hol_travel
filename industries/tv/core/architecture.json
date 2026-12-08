@@ -1,0 +1,21 @@
+{
+  "lanes": [
+    { "lane": "Sources", "icon": "Download", "summary": "Generated at install, never shipped as files", "items": [
+      { "name": "Hotels and nights", "detail": "24 hotels, 4,392 hotel nights of occupancy and revenue", "modules": ["TV-C0", "TV-RM1"] },
+      { "name": "Bookings and guests", "detail": "167,708 bookings, 30,000 synthetic loyalty guests, spend", "modules": ["TV-C0", "TV-DS1"] },
+      { "name": "Reviews and folios", "detail": "AI-written reviews, surveys, folio PDFs", "modules": ["TV-GX1"] }
+    ] },
+    { "lane": "Understand", "icon": "Sparkles", "summary": "Signals in bookings and guest voice", "items": [
+      { "name": "Cancellation scores", "detail": "a model scores every booking's chance of cancelling", "modules": ["TV-DS1"] },
+      { "name": "Review insights", "detail": "sentiment, topic and compensation requests per review", "modules": ["TV-GX1"] }
+    ] },
+    { "lane": "Serve", "icon": "BarChart3", "summary": "One definition, one list", "items": [
+      { "name": "Revenue semantic view", "detail": "occupancy, ADR, RevPAR and cancellations", "modules": ["TV-RM1"] },
+      { "name": "Service recovery list", "detail": "unhappy loyal guests with a drafted reply", "modules": ["TV-GX1"] }
+    ] },
+    { "lane": "Act", "icon": "Bot", "summary": "Answers for revenue and hotel teams", "items": [
+      { "name": "Revenue assistant agent", "detail": "revenue questions and hotel snapshots in plain English", "modules": ["TV-AI1"] }
+    ] }
+  ],
+  "governance": { "name": "Guest data protected by role", "icon": "ShieldCheck", "detail": "contact details and birthdays masked, consent respected for marketing", "modules": ["TV-GOV1"] }
+}

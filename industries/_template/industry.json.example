@@ -1,0 +1,24 @@
+{
+  "id": "xx",
+  "title": "Industry name",
+  "summary": "One sentence: the businesses and decisions this pack covers.",
+  "codePrefix": "XX-",
+  "business": ["Line of business A", "Line of business B", "Every business"],
+  "accent": "#29B5E8",
+  "tracks": {
+    "da": "Data Analyst",
+    "ai": "AI Builder",
+    "ds": "Data Scientist",
+    "de": "Data Engineer",
+    "gov": "Governance"
+  },
+  "dataProducts": [
+    { "schema": "XX", "table": "XX_CUSTOMERS", "grain": "one row per customer", "rows": 10000, "generator": "generate/01_tables.sql" }
+  ],
+  "aiText": [
+    { "table": "XX_INTERACTIONS", "rows": 300, "model": "claude-sonnet-4-5", "generator": "generate/02_ai_text.sql" }
+  ],
+  "assets": [],
+  "externalLinks": [],
+  "install": { "minutes": null, "aiCalls": 300, "credits": null, "measuredOn": null }
+}

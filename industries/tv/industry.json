@@ -1,0 +1,152 @@
+{
+  "id": "tv",
+  "title": "Travel and Hospitality",
+  "summary": "Hotels and loyalty: occupancy, room rates and RevPAR, booking cancellations, guest reviews and service recovery, and governed guest data.",
+  "codePrefix": "TV-",
+  "business": [
+    "Hotels",
+    "Loyalty and guest",
+    "Every business"
+  ],
+  "accent": "#0E7C86",
+  "tracks": {
+    "rm": "Revenue Manager",
+    "ds": "Data Scientist",
+    "gx": "Guest Experience",
+    "ai": "AI Builder",
+    "gov": "Governance"
+  },
+  "dataProducts": [
+    {
+      "schema": "TRAVEL",
+      "table": "TV_HOTELS",
+      "grain": "one row per hotel",
+      "rows": 24,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "TRAVEL",
+      "table": "TV_GUESTS",
+      "grain": "one row per guest",
+      "rows": 30000,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "TRAVEL",
+      "table": "TV_BOOKINGS",
+      "grain": "one row per booking, arrivals June to November 2026",
+      "rows": 167708,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "TRAVEL",
+      "table": "TV_HOTEL_NIGHTS",
+      "grain": "one row per hotel per night",
+      "rows": 4392,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "TRAVEL",
+      "table": "TV_ANCILLARY_SPEND",
+      "grain": "one row per charge on a stay",
+      "rows": 188175,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "TRAVEL",
+      "table": "TV_GUEST_SURVEYS",
+      "grain": "one row per post-stay survey",
+      "rows": 34536,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "TRAVEL",
+      "table": "TV_GUEST_REVIEWS",
+      "grain": "one row per review or complaint email (AI written)",
+      "rows": 400,
+      "generator": "generate/02_ai_text.sql"
+    },
+    {
+      "schema": "TRAVEL",
+      "table": "TV_FOLIO_PDFS",
+      "grain": "one PDF per sampled guest folio",
+      "rows": 100,
+      "generator": "generate/03_assets.sql"
+    }
+  ],
+  "aiText": [
+    {
+      "table": "TV_GUEST_REVIEWS",
+      "rows": 400,
+      "model": "claude-sonnet-4-5",
+      "generator": "generate/02_ai_text.sql"
+    }
+  ],
+  "assets": [
+    {
+      "stage": "AIHOL.TRAVEL.TV_FOLIO_PDFS",
+      "kind": "folio",
+      "count": 100,
+      "generator": "generate/03_assets.sql"
+    }
+  ],
+  "externalLinks": [],
+  "install": {
+    "steps": [
+      {
+        "name": "Travel: hotels, guests, bookings, nights, spend, surveys",
+        "script": "generate/01_tables.sql"
+      },
+      {
+        "name": "Travel: guest reviews written by AI",
+        "script": "generate/02_ai_text.sql"
+      },
+      {
+        "name": "Travel: guest folio PDFs",
+        "script": "generate/03_assets.sql"
+      },
+      {
+        "name": "Travel: attendee access",
+        "script": "generate/04_serve.sql"
+      }
+    ],
+    "demo": "generate/05_demo.sql",
+    "minutes": 1.3,
+    "aiCalls": 400,
+    "credits": null,
+    "measuredOn": "demo810, 2026-12-07, AIHOL_WH Small: tables 25 s, AI reviews 30 s, folio PDFs 17 s, grants 3 s (78 s in all)"
+  },
+  "ui": {
+    "welcome": {
+      "headline": "What if every hotel and guest could answer back?",
+      "intro": [
+        "In the next few hours you'll build what usually takes a team weeks: a trusted view of occupancy and RevPAR, a model for bookings likely to cancel and guest reviews turned into service recovery.",
+        "Everything runs in your own Snowflake account on synthetic hotel and guest data, generated at install, so experiment freely."
+      ],
+      "demoLabel": ""
+    },
+    "benefits": [
+      {
+        "icon": "Workflow",
+        "title": "Price with confidence",
+        "text": "One definition of occupancy, rate and RevPAR that revenue managers can question in plain English."
+      },
+      {
+        "icon": "Sparkles",
+        "title": "Let AI read the reviews",
+        "text": "Every review becomes sentiment, topic and compensation with AI SQL."
+      },
+      {
+        "icon": "Bot",
+        "title": "Put agents to work",
+        "text": "Build a revenue assistant that answers trading questions and reports on any hotel."
+      },
+      {
+        "icon": "ShieldCheck",
+        "title": "Stay in control",
+        "text": "Personal details are masked by role, and marketing reaches only guests who consented."
+      }
+    ],
+    "noteLabel": "In your hotels"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "tv_revenue_sv": {
+    "label": "Hotel revenue semantic view",
+    "detail": "TV_REVENUE_SV, the semantic view TV-RM1 builds (a few seconds)",
+    "modules": ["TV-RM1"]
+  }
+}

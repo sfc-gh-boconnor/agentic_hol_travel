@@ -1,0 +1,165 @@
+{
+  "users": [
+    {
+      "name": "Store and regional managers",
+      "detail": "what is selling and what shoppers say"
+    },
+    {
+      "name": "Loyalty and CRM teams",
+      "detail": "members about to lapse"
+    },
+    {
+      "name": "Analysts and data scientists",
+      "detail": "semantic views, notebooks, models"
+    },
+    {
+      "name": "Privacy and governance",
+      "detail": "consent and shopper data"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Stores and online orders",
+      "detail": "baskets, products, stores",
+      "modules": [
+        "XX-C0"
+      ]
+    },
+    {
+      "name": "Loyalty programme",
+      "detail": "members and consent",
+      "modules": [
+        "XX-C0",
+        "XX-GOV1"
+      ]
+    },
+    {
+      "name": "Reviews",
+      "detail": "what shoppers write",
+      "modules": [
+        "XX-DA1"
+      ]
+    },
+    {
+      "name": "Receipt images",
+      "detail": "scanned receipts",
+      "modules": [
+        "XX-AI1"
+      ]
+    }
+  ],
+  "layers": {
+    "experience": [
+      {
+        "name": "Store assistant agent",
+        "detail": "answers about baskets and receipts",
+        "modules": [
+          "XX-AI1"
+        ]
+      },
+      {
+        "name": "Snowsight and Cortex Code",
+        "detail": "SQL and notebooks",
+        "modules": [
+          "XX-C0",
+          "XX-DS1"
+        ]
+      }
+    ],
+    "intelligence": [
+      {
+        "name": "Sales semantic view",
+        "detail": "one definition of sales, baskets and members",
+        "modules": [
+          "XX-DA2"
+        ]
+      },
+      {
+        "name": "Cortex AI SQL",
+        "detail": "review sentiment and topics; receipt fields from images",
+        "modules": [
+          "XX-DA1",
+          "XX-AI1"
+        ]
+      },
+      {
+        "name": "Lapse model",
+        "detail": "members likely to stop shopping",
+        "modules": [
+          "XX-DS1"
+        ]
+      }
+    ],
+    "compute": [
+      {
+        "name": "Virtual warehouses",
+        "detail": "AIHOL_WH for SQL and AI functions",
+        "modules": [
+          "XX-DA1"
+        ]
+      },
+      {
+        "name": "Notebook compute",
+        "detail": "Python feature engineering and training",
+        "modules": [
+          "XX-DS1"
+        ]
+      }
+    ],
+    "storage": [
+      {
+        "name": "Retail tables",
+        "detail": "shoppers, stores, products, baskets",
+        "modules": [
+          "XX-C0"
+        ]
+      },
+      {
+        "name": "Review and receipt files",
+        "detail": "text and images in the account",
+        "modules": [
+          "XX-DA1",
+          "XX-AI1"
+        ]
+      },
+      {
+        "name": "Analytics outputs",
+        "detail": "review insights and receipt fields",
+        "modules": [
+          "XX-DA1",
+          "XX-AI1"
+        ]
+      }
+    ]
+  },
+  "governance": [
+    {
+      "name": "Mask shopper contact details",
+      "detail": "email and phone masked by role",
+      "modules": [
+        "XX-GOV1"
+      ]
+    },
+    {
+      "name": "Respect consent",
+      "detail": "rows only for members who opted in",
+      "modules": [
+        "XX-GOV1"
+      ]
+    }
+  ],
+  "ecosystem": [
+    {
+      "name": "BI and AI tools",
+      "detail": "connect with the same roles and policies"
+    },
+    {
+      "name": "Other engines",
+      "detail": "Spark, Trino and others read the same tables"
+    },
+    {
+      "name": "Suppliers and brands",
+      "detail": "governed sharing without copying"
+    }
+  ]
+}

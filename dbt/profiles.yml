@@ -1,0 +1,16 @@
+# profiles.yml - used by dbt Projects on Snowflake (Workspaces / snow dbt deploy).
+# No credentials needed: the project runs inside Snowflake as your current user.
+# For a local dbt CLI, copy profiles.yml.example to ~/.dbt/profiles.yml instead.
+banking_payments:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: ''
+      user: ''
+      # multi-user lab: the Lab Companion passes --vars "{lab_db: LAB_<USER>, lab_role: AIHOL_U_<USER>}"
+      role: "{{ var('lab_role', 'AIHOL_PARTICIPANT') }}"
+      database: "{{ var('lab_db', 'AIHOL') }}"
+      warehouse: AIHOL_WH
+      schema: ANALYTICS
+      threads: 4

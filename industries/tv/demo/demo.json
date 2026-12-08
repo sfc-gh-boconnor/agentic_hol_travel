@@ -1,0 +1,108 @@
+{
+  "title": "Halcyon Hotels Group on one governed data platform",
+  "description": "A click-through tour of what the lab builds, ready made: one definition of occupancy and RevPAR, the bookings about to cancel, and the guests who need a reply today.",
+  "leader": {
+    "headline": "See the finished hotel trading results in 10 minutes, no hands-on needed",
+    "text": "A click-through tour of occupancy, rate and RevPAR, the bookings most likely to cancel and the loyal guests who need a reply today. It runs on its own copy of the results, so you can't break anything, and every stop links to the lab module that builds it."
+  },
+  "stops": [
+    {
+      "id": "headline",
+      "title": "The group's trading position at a glance",
+      "story": [
+        "Every hotel team calculates occupancy and RevPAR differently.",
+        "Now one definition sits under every report, every agent question and every dashboard.",
+        "The revenue team stops debating numbers and starts acting on them."
+      ],
+      "sql": "SELECT TOTAL_ROOM_REVENUE_GBP, TOTAL_STAYS, GROUP_OCCUPANCY_PCT, GROUP_REVPAR_GBP FROM AIHOL_DEMO.TV.DEMO_HEADLINE",
+      "view": { "type": "kpi", "metrics": [
+        { "column": "TOTAL_ROOM_REVENUE_GBP", "label": "Room revenue, Jun–Nov 2026", "format": "gbp" },
+        { "column": "TOTAL_STAYS", "label": "Completed stays", "format": "number" },
+        { "column": "GROUP_OCCUPANCY_PCT", "label": "Group occupancy", "format": "percent" },
+        { "column": "GROUP_REVPAR_GBP", "label": "Group RevPAR", "format": "gbp" }
+      ] },
+      "took": ["TV-C0", "TV-RM1"],
+      "outcome": "The Monday trading meeting starts from one number, not four different spreadsheets."
+    },
+    {
+      "id": "revpar-by-city",
+      "title": "Where rooms are worth most",
+      "story": [
+        "Regional directors wait days for a city-level breakdown of RevPAR.",
+        "Now anyone can ask in plain English and get the answer from the governed definition."
+      ],
+      "sql": "SELECT CITY, REVPAR_GBP FROM AIHOL_DEMO.TV.DEMO_REVPAR_BY_CITY ORDER BY REVPAR_GBP DESC",
+      "view": { "type": "bar", "x": "CITY", "y": "REVPAR_GBP", "label": "RevPAR, Jun–Nov 2026, by city", "format": "gbp" },
+      "took": ["TV-RM1"],
+      "outcome": "Pricing decisions are made city by city, with one authoritative number behind every conversation."
+    },
+    {
+      "id": "monthly-trading",
+      "title": "The shape of the season",
+      "story": [
+        "August peaks and November softens, but the numbers were hidden across separate reports.",
+        "One governed definition shows the whole season in one query."
+      ],
+      "sql": "SELECT MONTH, REVPAR_GBP FROM AIHOL_DEMO.TV.DEMO_MONTHLY_REVPAR ORDER BY MONTH",
+      "view": { "type": "line", "x": "MONTH", "y": "REVPAR_GBP", "label": "Monthly RevPAR, group-wide", "format": "gbp" },
+      "took": ["TV-RM1"],
+      "outcome": "Revenue managers price the shoulder months with confidence, not guesswork."
+    },
+    {
+      "id": "channel-cancellations",
+      "title": "The channels that cancel",
+      "story": [
+        "A room cancelled the night before is as good as empty.",
+        "OTA bookings cancel at more than three times the rate of direct or corporate channels."
+      ],
+      "sql": "SELECT CHANNEL, CANCELLATION_RATE_PCT FROM AIHOL_DEMO.TV.DEMO_CHANNEL_CANCELLATIONS ORDER BY CANCELLATION_RATE_PCT DESC",
+      "view": { "type": "bar", "x": "CHANNEL", "y": "CANCELLATION_RATE_PCT", "label": "Cancellation rate by booking channel", "format": "percent" },
+      "took": ["TV-RM1"],
+      "outcome": "The revenue team knows which channels need overbooking protection before inventory is lost."
+    },
+    {
+      "id": "risky-mix",
+      "title": "The bookings most likely to go",
+      "story": [
+        "The model found the riskiest segment before they cancelled.",
+        "Long-lead OTA flexible bookings cancel at over 51%, against under 10% for everything else.",
+        "A nudge to advance-purchase rate or a deposit protects that revenue before the room goes empty."
+      ],
+      "sql": "SELECT SEGMENT, CANCELLATION_RATE_PCT, BOOKINGS FROM AIHOL_DEMO.TV.DEMO_RISKY_MIX ORDER BY CANCELLATION_RATE_PCT DESC",
+      "view": { "type": "bar", "x": "SEGMENT", "y": "CANCELLATION_RATE_PCT", "label": "Cancellation rate by risk segment", "format": "percent" },
+      "took": ["TV-DS1"],
+      "outcome": "Revenue operations targets the right bookings for intervention, weeks before arrival."
+    },
+    {
+      "id": "manchester-problem",
+      "title": "The hotel with a problem",
+      "story": [
+        "Noise complaints at Halcyon House Manchester reached 38.7% of surveys from September, against 8% at the next hotel.",
+        "AI read 400 reviews in seconds and surfaced the signal a team would have missed for weeks.",
+        "The fix is room allocation away from the refurbishment works, not a staff retraining programme."
+      ],
+      "sql": "SELECT HOTEL_NAME, NOISE_SHARE_PCT FROM AIHOL_DEMO.TV.DEMO_HOTEL_NOISE ORDER BY NOISE_SHARE_PCT DESC",
+      "view": { "type": "bar", "x": "HOTEL_NAME", "y": "NOISE_SHARE_PCT", "label": "Share of surveys mentioning noise, from 1 Sep 2026", "format": "percent" },
+      "took": ["TV-GX1"],
+      "outcome": "Guest experience acts on the right problem in the right hotel, not the whole estate."
+    },
+    {
+      "id": "recovery-list",
+      "title": "Win back the loyal guests today",
+      "story": [
+        "Gold and Platinum guests who asked for compensation were buried in 400 unread reviews.",
+        "AI found them, identified the topic and drafted a personalised reply for each one."
+      ],
+      "sql": "SELECT GUEST_ID, LOYALTY_TIER, HOTEL_NAME, TOPIC, CHANNEL FROM AIHOL_DEMO.TV.DEMO_RECOVERY",
+      "view": { "type": "table", "columns": [
+        { "column": "GUEST_ID", "label": "Guest" },
+        { "column": "LOYALTY_TIER", "label": "Tier" },
+        { "column": "HOTEL_NAME", "label": "Hotel" },
+        { "column": "TOPIC", "label": "Complaint" },
+        { "column": "CHANNEL", "label": "Channel" }
+      ] },
+      "took": ["TV-GX1"],
+      "outcome": "Loyal guests get a personal reply before they book elsewhere."
+    }
+  ]
+}
