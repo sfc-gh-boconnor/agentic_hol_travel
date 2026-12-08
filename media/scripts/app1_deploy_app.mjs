@@ -7,7 +7,7 @@ export const name = "app1_deploy_app"
 export const viewport = { width: 1280, height: 800 }
 export const outputWidth = 800
 export const crop = undefined
-const APP_URL = "https://mr3zwvb-sfsehol-test-banking-hol-roconnor-ylflhs.snowflakecomputing.app"
+const APP_URL = process.env.LAB_COMPANION_URL ?? ""
 const inner = nextjsAppRun({ file: "app.yml", button: /^Deploy$/ })
 export const run = async ({ page, mark }) => {
   await inner({ page, mark })

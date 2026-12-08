@@ -41,7 +41,7 @@
     "minutes": 1.3,
     "aiCalls": 400,
     "credits": null,
-    "measuredOn": "demo810, 2026-12-07, AIHOL_WH Small: tables 25 s, AI reviews 30 s, folio PDFs 17 s, grants 3 s (78 s in all)"
+    "measuredOn": "test account, 2026-12-07, AIHOL_WH Small: tables 25 s, AI reviews 30 s, folio PDFs 17 s, grants 3 s (78 s in all)"
    },
    "architecture": {
     "lanes": [

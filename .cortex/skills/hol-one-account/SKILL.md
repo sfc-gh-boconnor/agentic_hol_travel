@@ -17,7 +17,7 @@ Builds the full lab in one account you control, the same way a DataOps event doe
 
 ### 1. Choose the account and connect to it
 
-**Important:** never pick the account for the user. Ignore any default connection from memory, `AGENTS.md`, or the Snowflake CLI's default (for example `demo810`). Always ask, even if a connection is already active.
+**Important:** never pick the account for the user. Ignore any default connection from memory, `AGENTS.md`, or the Snowflake CLI's default. Always ask, even if a connection is already active.
 
 1. Run `snow connection list` and show the user the connection names, with the account each points to. If the list is empty, or the command fails, go straight to the new-connection steps below.
 2. Ask with `ask_user_question` (header "Account"): "Which Snowflake account should the lab be installed on?" The options **must** include both of these, every time:
@@ -204,11 +204,11 @@ The Lab Companion asks the first person with `AIHOL_ADMIN` how the lab will run 
   - `LAB_WAKE_TASK_<date>` runs 20 minutes before the start. It resumes the app and warehouse, and `LAB.SET_POOL_WARMTH('WARM')` gives each notebook pool `MIN_NODES` = ceil(its attendees × warm-up %, default 33%) with `AUTO_SUSPEND_SECS = 0`. A pool with no notebooks suspends after its auto-suspend whatever `MIN_NODES` says, so warm nodes only last while it's off.
   - `LAB_SETTLE_TASK_<date>` runs an hour after the start: back to 1 node and 3600 seconds. Nodes running notebooks stay.
   - `LAB_SLEEP_TASK_<date>` runs 30 minutes after the end. It restores the app's auto-suspend, settles the pools and runs `LAB.ATTENDEE_APPS('SUSPEND')`.
-  - Each task suspends itself after running (`RUN_SCHEDULED`). Test one now with `EXECUTE TASK ... AWAIT`. All three were tested on ylflhs on 30 Nov.
+  - Each task suspends itself after running (`RUN_SCHEDULED`). Test one now with `EXECUTE TASK ... AWAIT`. All three were tested on the test account on 30 Nov.
 - **Attendee APP1 apps** run on App Runtime's managed compute until suspended. Use `LAB.ATTENDEE_APPS('STATUS' | 'SUSPEND' | 'RESUME')`, or the buttons on the Compute card.
 - **Snowflake's system pools** (`SYSTEM_COMPUTE_POOL_CPU`/`_GPU`) are granted to PUBLIC, so attendees can still pick them in the notebook form. They're left as they are (Becky's default, 30 Nov).
   - `REMOVE_ATTENDEE('*')` and teardown drop the extra pools and `AIHOL_NB_` roles.
-  - To test, set `AIHOL_NOTEBOOK_POOL_SIZE` to `2`, re-add the attendees, then delete the key. ylflhs keeps pools 2–4 from the 30 Nov test.
+  - To test, set `AIHOL_NOTEBOOK_POOL_SIZE` to `2`, re-add the attendees, then delete the key. the test account keeps pools 2–4 from the 30 Nov test.
 - **Lab search and Ask** (the search box, `/` or Cmd/Ctrl+K):
   - Search is Cortex Search on `AIHOL.CONTENT.LAB_CONTENT_SEARCH`, with filters on module, pathway (persona) and use case.
   - **Ask** (`/api/search/answer`, `lib/content-answer.ts`) is one `AI_COMPLETE` call grounded in a catalogue of every module, pathway and use case (so counts are exact) plus the top 8 search hits, cited as [n].

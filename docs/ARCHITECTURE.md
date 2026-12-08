@@ -2,6 +2,8 @@
 
 One engine, many industry packs. An event installs the industries its customers come from into one account.
 
+Images of each diagram: `docs/architecture/1-repos.png`, `2-install.png`, `3-app.png` (rendered from the Mermaid below with `npx @mermaid-js/mermaid-cli`).
+
 ## 1. Repos and how they publish
 
 ```mermaid

@@ -52,12 +52,12 @@ Module codes: `XX-C0`, `XX-DA1`, `XX-DS1`, `XX-AI1`, `XX-GOV1`... The letters af
 
 ## 5. Prove it on a test account
 
-On the test account (`demo810`, which already has the platform's test install):
+On a test account (a connection you name, which already has the platform's test install):
 
 ```bash
-bash setup/tools/stage_local_industries.sh demo810 <id>
-snow sql -c demo810 --role AIHOL_ADMIN --warehouse AIHOL_WH -q "CALL AIHOL.LAB.INSTALL_INDUSTRY('<id>')"
-snow sql -c demo810 --role AIHOL_ADMIN --warehouse AIHOL_WH -q "SELECT * FROM AIHOL.LAB.INDUSTRY_STATUS WHERE INDUSTRY = '<id>'"
+bash setup/tools/stage_local_industries.sh <connection> <id>
+snow sql -c <connection> --role AIHOL_ADMIN --warehouse AIHOL_WH -q "CALL AIHOL.LAB.INSTALL_INDUSTRY('<id>')"
+snow sql -c <connection> --role AIHOL_ADMIN --warehouse AIHOL_WH -q "SELECT * FROM AIHOL.LAB.INDUSTRY_STATUS WHERE INDUSTRY = '<id>'"
 ```
 
 Then run every answer key (`snow sql ... --enable-templating NONE -f <file>`), then every check in `checks.ts` against the result, and fix until all pass. Check row counts and that planted signals show up. Record the measured minutes per step in `industry.json` `install`.
